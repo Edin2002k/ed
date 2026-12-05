@@ -3,39 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>edsoft — Оперативен систем за угостителство</title>
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <meta name="theme-color" content="#102b62" />
+  <meta name="description" content="EDSOFT — едноставен систем за управување со маси, резервации, дневни трошоци и задачи во угостителски објекти." />
+  <title>EDSOFT — Оперативен систем за угостителство</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="workspace">
     <!-- LEFT SIDEBAR RAIL -->
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <div class="edsoft-brand-lockup">
-          <svg class="edsoft-cloud-icon" viewBox="0 0 84 56" width="40" height="28" fill="none" aria-hidden="true">
-            <path
-              d="M22 46C12.0589 46 4 38.3888 4 29C4 20.6805 10.1712 13.7662 18.3612 12.2757C21.5844 6.0825 28.2348 2 35.9 2C46.5718 2 55.2634 10.3059 55.8669 20.7782C62.4557 21.8489 67.5 27.4926 67.5 34.3C67.5 40.7617 62.2617 46 55.8 46H22Z"
-              stroke="#F59E0B"
-              stroke-width="4.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M28 16V25M32.5 16V25M37 16V25M28 25C28 27.7614 30.0147 30 32.5 30C34.9853 30 37 27.7614 37 25M32.5 30V41"
-              stroke="#F59E0B"
-              stroke-width="2.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M46.5 16C49.5 19.5 49.5 25.5 46.5 29.5V41"
-              stroke="#F59E0B"
-              stroke-width="2.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <div class="logo-mark" aria-label="edsoft">ed<span>soft</span></div>
+        <div class="brand-lockup">
+          <div class="logo-mark" aria-label="edsoft">edsoft<span class="brand-period">.</span></div>
+          <span class="brand-caption">RESTAURANT MANAGEMENT</span>
         </div>
         <span class="version-chip">v1.0</span>
       </div>
@@ -45,7 +25,7 @@
         <span id="trialBadge">7 дена бесплатен тест</span>
       </div>
 
-      <nav class="nav-stack" role="tablist">
+      <nav class="nav-stack" role="tablist" aria-label="Главна навигација">
         <button type="button" class="nav-item active" data-tab="tables" id="tabTablesBtn">
           <span id="tabTablesText">Маси и Слободни Места</span>
         </button>
@@ -68,6 +48,7 @@
     <div class="main-col">
       <header class="command-header">
         <div>
+          <p class="page-eyebrow">EDSOFT WORKSPACE</p>
           <h1 class="page-title" id="mainHeading">Дневен преглед на локалот</h1>
           <p class="page-date" id="currentDateLabel"></p>
         </div>
@@ -83,7 +64,7 @@
       </header>
 
       <!-- KPI STRIP -->
-      <section class="kpi-strip">
+      <section class="kpi-strip" aria-label="Дневни показатели">
         <div class="kpi-tile">
           <span class="kpi-title" id="metricFreeSeatsLabel">Слободни места</span>
           <strong class="kpi-num emerald" id="freeSeatsValue">0</strong>
@@ -108,12 +89,12 @@
 
       <!-- WORKSPACE STAGE -->
       <main class="stage-card">
-        <!-- TAB 1: TABLES (3D TOP-DOWN) -->
+        <!-- TAB 1: TABLES -->
         <section class="tab-panel active" id="panel-tables">
           <div class="stage-head">
             <div>
               <h2 id="tablesHeading">Распоред на маси во живо</h2>
-              <p class="stage-desc" id="tablesHint">Кликни маса за статус, помести со стрелки или избриши со ×.</p>
+              <p class="stage-desc" id="tablesHint">Одбери зона или кликни на маса за брза промена.</p>
             </div>
             <div class="stage-controls">
               <div class="zone-segmented">
@@ -125,15 +106,7 @@
             </div>
           </div>
 
-          <div class="floor-3d-canvas" id="floorCanvas">
-            <div class="floor-zone-band floor-zone-hall" id="hallBand">
-              <span class="floor-zone-tag" id="hallBandLabel">Сала</span>
-            </div>
-            <div class="floor-zone-band floor-zone-terrace" id="terraceBand">
-              <span class="floor-zone-tag terrace" id="terraceBandLabel">Тераса</span>
-            </div>
-            <div class="floor-3d-grid" id="tablesGrid"></div>
-          </div>
+          <div class="floor-grid" id="tablesGrid" aria-live="polite"></div>
         </section>
 
         <!-- TAB 2: EXPENSES -->
@@ -189,13 +162,13 @@
             <button type="submit" class="btn btn-amber" id="addPlanBtn">+ Додај</button>
           </form>
 
-          <ul class="task-stack" id="plannerList"></ul>
+          <ul class="task-stack" id="plannerList" aria-live="polite"></ul>
         </section>
       </main>
 
       <footer class="bottom-strip">
         <span><strong>edsoft</strong> • 7 дена бесплатно • Основен 990 МКД • Професионален 1.990 МКД • Premium 2.990 МКД</span>
-        <span id="backendStatusIndicator">Backend: Express API + Security Layer</span>
+        <span id="backendStatusIndicator">Netlify Static Ready</span>
       </footer>
     </div>
   </div>
@@ -248,7 +221,7 @@
         </select>
 
         <label class="lbl" id="newTableSeatsLabel" for="newTableSeats">Столчиња</label>
-        <input type="number" id="newTableSeats" class="field full" min="2" max="8" step="2" value="4" required />
+        <input type="number" id="newTableSeats" class="field full" min="1" max="30" value="4" required />
 
         <div class="sheet-foot pad-none">
           <button type="button" class="btn btn-ghost" data-close="addTableModal" id="cancelAddTableBtn">Откажи</button>
@@ -297,7 +270,7 @@
         <button type="button" class="x-btn" data-close="authModal">&times;</button>
       </div>
       <form id="authForm" class="sheet-body">
-        <p class="sheet-sub" id="authHintText">Поврзување со безбеден backend сервер.</p>
+        <p class="sheet-sub" id="authHintText">Локална и сесиска активација за edsoft.</p>
         <label class="lbl" id="authEmailLabel" for="authEmail">Корисник / е-пошта</label>
         <input type="text" id="authEmail" class="field full" value="demo@edsoft.mk" required />
 
@@ -313,6 +286,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js"></script>
 </body>
 </html>
