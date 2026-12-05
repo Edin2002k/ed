@@ -1,12 +1,15 @@
-const STORAGE_KEY = "edsoft_tables_v1";
+const STORAGE_KEY = "edsoft_3d_tables_v1";
 
 const DEFAULT_TABLES = [
-  { id: "t-1", name: "Маса 1", zone: "sala", seats: 4, status: "busy" },
-  { id: "t-2", name: "Маса 2", zone: "sala", seats: 2, status: "free" },
-  { id: "t-3", name: "Маса 3", zone: "sala", seats: 6, status: "reserved" },
-  { id: "t-4", name: "Маса 4", zone: "terasa", seats: 4, status: "free" },
-  { id: "t-5", name: "Маса 5", zone: "terasa", seats: 4, status: "busy" },
-  { id: "t-6", name: "Маса 6", zone: "terasa", seats: 2, status: "free" }
+  { id: "t-1", num: "1", zone: "sala", seats: 4, status: "free" },
+  { id: "t-2", num: "2", zone: "sala", seats: 4, status: "free" },
+  { id: "t-3", num: "3", zone: "sala", seats: 4, status: "free" },
+  { id: "t-4", num: "4", zone: "sala", seats: 4, status: "free" },
+  { id: "t-5", num: "5", zone: "sala", seats: 4, status: "busy" },
+  { id: "t-6", num: "6", zone: "sala", seats: 4, status: "free" },
+  { id: "t-7", num: "7", zone: "terasa", seats: 4, status: "free" },
+  { id: "t-8", num: "8", zone: "terasa", seats: 4, status: "free" },
+  { id: "t-9", num: "9", zone: "terasa", seats: 4, status: "free" }
 ];
 
 const STATUS_ORDER = ["free", "busy", "reserved"];
@@ -17,9 +20,9 @@ const TRANSLATIONS = {
     heroPill: "✨ 7 ДЕНА БЕСПЛАТНО • ЕДЕН СИСТЕМ ЗА СЕ",
     heroTitle: "ПОВЕЌЕ КОНТРОЛА. ПОЛЕСНО РАБОТЕЊЕ.",
     heroDesc:
-      "Дигитален асистент за ресторани, кафулиња и барови — преглед на маси по зони, брза промена на статус и бришење маси што не се во функција.",
-    resetBtn: "↻ Врати почетни маси",
-    heroNote: "Промените се зачувуваат локално",
+      "Преглед на маси со 3D волумен и столчиња по зони — кликни на маса за статус, или избриши ја ако ја нема во локалот.",
+    resetBtn: "↻ Врати 1–9 маси",
+    heroNote: "Зелена = Слободна • Црвена = Зафатена • Жолта = Резервирана",
     statFree: "Слободни",
     statBusy: "Зафатени",
     statReserved: "Резервирани",
@@ -27,11 +30,9 @@ const TRANSLATIONS = {
     zoneSala: "Сала",
     zoneTerasa: "Тераса",
     addTableBtn: "+ Додади маса",
-    placeholderName: "На пр. Маса 7",
+    placeholderNum: "Бр. (на пр. 10)",
     emptyState: "Нема маси во оваа зона. Додади нова маса или врати ги почетните.",
-    seatsLabel: (n) => `${n} места`,
-    changeStatus: "Смени статус",
-    deleteBtn: "Избриши",
+    deleteTitle: "Избриши маса",
     statusText: {
       free: "Слободна",
       busy: "Зафатена",
@@ -43,9 +44,9 @@ const TRANSLATIONS = {
     heroPill: "✨ 7 DITË FALAS • NJË SISTEM PËR TË GJITHA",
     heroTitle: "MË SHUMË KONTROLL. PUNË MË E LEHTË.",
     heroDesc:
-      "Asistent dixhital për restorante, kafene dhe bare — pamje e tavolinave sipas zonave, ndërrim i shpejtë i statusit dhe fshirje e tavolinave.",
-    resetBtn: "↻ Rikthe tavolinat fillestare",
-    heroNote: "Ndryshimet ruhen lokalisht",
+      "Pamje 3D e tavolinave me karrige sipas zonave — kliko tavolinën për status ose fshije nëse nuk është më në lokal.",
+    resetBtn: "↻ Rikthe 1–9 tavolina",
+    heroNote: "E gjelbër = E lirë • E kuqe = E zënë • E verdhë = E rezervuar",
     statFree: "Të lira",
     statBusy: "Të zëna",
     statReserved: "Të rezervuara",
@@ -53,11 +54,9 @@ const TRANSLATIONS = {
     zoneSala: "Salla",
     zoneTerasa: "Terrasa",
     addTableBtn: "+ Shto tavolinë",
-    placeholderName: "P.sh. Tavolina 7",
+    placeholderNum: "Nr. (p.sh. 10)",
     emptyState: "Nuk ka tavolina në këtë zonë. Shto një të re ose rikthe fillestaret.",
-    seatsLabel: (n) => `${n} vende`,
-    changeStatus: "Ndrysho statusin",
-    deleteBtn: "Fshi",
+    deleteTitle: "Fshi tavolinën",
     statusText: {
       free: "E lirë",
       busy: "E zënë",
@@ -69,9 +68,9 @@ const TRANSLATIONS = {
     heroPill: "✨ 7 DAYS FREE • ALL-IN-ONE SYSTEM",
     heroTitle: "MORE CONTROL. EASIER OPERATIONS.",
     heroDesc:
-      "Digital assistant for restaurants, cafes, and bars — zone-based table cards, instant status switching, and quick removal of unused tables.",
-    resetBtn: "↻ Reset default tables",
-    heroNote: "Changes are saved locally",
+      "3D round tables with chairs by zone — click any table to switch status, or remove it if it is no longer in the venue.",
+    resetBtn: "↻ Reset 1–9 tables",
+    heroNote: "Green = Free • Red = Occupied • Yellow = Reserved",
     statFree: "Free",
     statBusy: "Occupied",
     statReserved: "Reserved",
@@ -79,11 +78,9 @@ const TRANSLATIONS = {
     zoneSala: "Indoor Hall",
     zoneTerasa: "Terrace",
     addTableBtn: "+ Add table",
-    placeholderName: "E.g. Table 7",
+    placeholderNum: "No. (e.g. 10)",
     emptyState: "No tables in this zone. Add a new table or reset defaults.",
-    seatsLabel: (n) => `${n} seats`,
-    changeStatus: "Switch status",
-    deleteBtn: "Delete",
+    deleteTitle: "Delete table",
     statusText: {
       free: "Free",
       busy: "Occupied",
@@ -116,13 +113,6 @@ function getZoneLabel(zone) {
   return zone === "terasa" ? t.zoneTerasa : t.zoneSala;
 }
 
-function getTableIcon(zone, status) {
-  if (zone === "terasa") {
-    return status === "busy" ? "☀️🪑" : "🌿🪑";
-  }
-  return status === "busy" ? "🍽️" : "🪑";
-}
-
 function applyTranslations() {
   const t = TRANSLATIONS[currentLang];
   document.documentElement.lang = currentLang;
@@ -134,9 +124,9 @@ function applyTranslations() {
     }
   });
 
-  const nameInput = document.getElementById("tableNameInput");
-  if (nameInput) {
-    nameInput.placeholder = t.placeholderName;
+  const numInput = document.getElementById("tableNumberInput");
+  if (numInput) {
+    numInput.placeholder = t.placeholderNum;
   }
 }
 
@@ -144,6 +134,14 @@ function updateStats() {
   document.getElementById("countFree").textContent = tables.filter((t) => t.status === "free").length;
   document.getElementById("countBusy").textContent = tables.filter((t) => t.status === "busy").length;
   document.getElementById("countReserved").textContent = tables.filter((t) => t.status === "reserved").length;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
 
 function renderTables() {
@@ -167,46 +165,35 @@ function renderTables() {
   emptyState.classList.add("hidden");
 
   visible.forEach((table) => {
-    const card = document.createElement("article");
-    card.className = "table-card";
+    const unit = document.createElement("div");
+    unit.className = `table-3d-unit is-${table.status}`;
 
-    card.innerHTML = `
-      <div class="card-top">
-        <span class="zone-tag ${table.zone === "terasa" ? "terasa" : ""}">
-          ${getZoneLabel(table.zone)}
-        </span>
-        <span class="status-badge status-${table.status}">
-          <span class="status-dot"></span>
-          ${t.statusText[table.status]}
-        </span>
+    unit.innerHTML = `
+      <button
+        type="button"
+        class="delete-3d-btn"
+        data-action="delete"
+        data-id="${table.id}"
+        title="${t.deleteTitle}"
+        aria-label="${t.deleteTitle}"
+      >×</button>
+
+      <div class="table-stage" data-action="cycle" data-id="${table.id}" title="${t.statusText[table.status]}">
+        <span class="chair chair-top"></span>
+        <span class="chair chair-right"></span>
+        <span class="chair chair-bottom"></span>
+        <span class="chair chair-left"></span>
+        <div class="round-table-top">${escapeHtml(table.num)}</div>
       </div>
 
-      <div class="table-visual">
-        <div class="table-icon">${getTableIcon(table.zone, table.status)}</div>
-        <div class="table-title">${escapeHtml(table.name)}</div>
-        <div class="table-seats">${t.seatsLabel(table.seats)}</div>
-      </div>
-
-      <div class="card-actions">
-        <button class="btn-status" data-action="cycle" data-id="${table.id}">
-          ${t.changeStatus}
-        </button>
-        <button class="btn-delete" data-action="delete" data-id="${table.id}">
-          ${t.deleteBtn}
-        </button>
+      <div class="table-meta">
+        <span class="zone-chip ${table.zone === "terasa" ? "terasa" : ""}">${getZoneLabel(table.zone)}</span>
+        <span>${t.statusText[table.status]}</span>
       </div>
     `;
 
-    grid.appendChild(card);
+    grid.appendChild(unit);
   });
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 }
 
 function cycleStatus(id) {
@@ -250,34 +237,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("addTableForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const nameInput = document.getElementById("tableNameInput");
+    const numInput = document.getElementById("tableNumberInput");
     const zoneInput = document.getElementById("tableZoneInput");
     const seatsInput = document.getElementById("tableSeatsInput");
 
-    const name = nameInput.value.trim();
-    if (!name) return;
+    const num = numInput.value.trim();
+    if (!num) return;
 
-    const newTable = {
+    tables.push({
       id: "t-" + Date.now(),
-      name,
+      num,
       zone: zoneInput.value,
-      seats: Math.max(1, Number(seatsInput.value) || 4),
+      seats: Math.max(2, Number(seatsInput.value) || 4),
       status: "free"
-    };
+    });
 
-    tables.push(newTable);
     saveTables();
     renderTables();
 
-    nameInput.value = "";
-    nameInput.focus();
+    numInput.value = "";
+    numInput.focus();
   });
 
   document.getElementById("tablesGrid").addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-action]");
-    if (!btn) return;
+    const target = e.target.closest("[data-action]");
+    if (!target) return;
 
-    const { action, id } = btn.dataset;
+    const { action, id } = target.dataset;
     if (action === "cycle") cycleStatus(id);
     if (action === "delete") deleteTable(id);
   });
