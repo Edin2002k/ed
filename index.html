@@ -26,20 +26,20 @@
   </header>
 
   <main class="container main-content">
-    <!-- Hero во духот на промо-визуелот -->
+    <!-- Горна картичка во духот на EDSOFT -->
     <section class="hero-card">
       <div class="hero-copy">
         <span class="hero-pill" data-i18n="heroPill">✨ 7 ДЕНА БЕСПЛАТНО • ЕДЕН СИСТЕМ ЗА СЕ</span>
         <h1 data-i18n="heroTitle">ПОВЕЌЕ КОНТРОЛА. ПОЛЕСНО РАБОТЕЊЕ.</h1>
         <p data-i18n="heroDesc">
-          Дигитален асистент за ресторани, кафулиња и барови — преглед на маси по зони, брза промена на статус и бришење маси што не се во функција.
+          Преглед на маси со 3D волумен и столчиња по зони — кликни на маса за статус, или избриши ја ако ја нема во локалот.
         </p>
 
         <div class="hero-actions">
           <button id="resetDemoBtn" class="btn-gold" data-i18n="resetBtn">
-            ↻ Врати почетни маси
+            ↻ Врати 1–9 маси
           </button>
-          <span class="hero-note" data-i18n="heroNote">Промените се зачувуваат локално</span>
+          <span class="hero-note" data-i18n="heroNote">Зелена = Слободна • Црвена = Зафатена • Жолта = Резервирана</span>
         </div>
       </div>
 
@@ -59,7 +59,7 @@
       </div>
     </section>
 
-    <!-- Контроли: филтер по зона + додавање маса -->
+    <!-- Контроли: зони + додавање нова маса -->
     <section class="toolbar-card">
       <div class="zone-filters" id="zoneFilters">
         <button class="zone-btn active" data-zone="all" data-i18n="zoneAll">Сите зони</button>
@@ -70,8 +70,8 @@
       <form id="addTableForm" class="add-table-form">
         <input
           type="text"
-          id="tableNameInput"
-          placeholder="На пр. Маса 5"
+          id="tableNumberInput"
+          placeholder="Бр. (на пр. 10)"
           required
         />
         <select id="tableZoneInput">
@@ -81,8 +81,9 @@
         <input
           type="number"
           id="tableSeatsInput"
-          min="1"
-          max="24"
+          min="2"
+          max="8"
+          step="2"
           value="4"
           required
         />
@@ -92,9 +93,9 @@
       </form>
     </section>
 
-    <!-- Картички за маси -->
-    <section>
-      <div id="tablesGrid" class="tables-grid"></div>
+    <!-- 3D Мапа со маси (како на сликата) -->
+    <section class="floorplan-panel">
+      <div id="tablesGrid" class="tables-3d-grid"></div>
       <div id="emptyState" class="empty-state hidden" data-i18n="emptyState">
         Нема маси во оваа зона. Додади нова маса или врати ги почетните.
       </div>
