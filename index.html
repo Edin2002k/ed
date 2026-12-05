@@ -10,9 +10,38 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <div class="brand-badge">🍽️</div>
-        <div>
-          <div class="brand-name">EDSOFT</div>
+        <div class="brand-logo-svg" aria-hidden="true">
+          <svg viewBox="0 0 84 56" width="54" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M22 46C12.0589 46 4 38.3888 4 29C4 20.6805 10.1712 13.7662 18.3612 12.2757C21.5844 6.0825 28.2348 2 35.9 2C46.5718 2 55.2634 10.3059 55.8669 20.7782C62.4557 21.8489 67.5 27.4926 67.5 34.3C67.5 40.7617 62.2617 46 55.8 46H22Z"
+              stroke="#F6B817"
+              stroke-width="4.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- Виљушка лево -->
+            <path
+              d="M28 16V25M32.5 16V25M37 16V25M28 25C28 27.7614 30.0147 30 32.5 30C34.9853 30 37 27.7614 37 25M32.5 30V41"
+              stroke="#F6B817"
+              stroke-width="2.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- Нож десно -->
+            <path
+              d="M46.5 16C49.5 19.5 49.5 25.5 46.5 29.5V41"
+              stroke="#F6B817"
+              stroke-width="2.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <div class="brand-text-group">
+          <div class="brand-wordmark">
+            <span class="brand-ed">ED</span><span class="brand-soft">SOFT</span>
+          </div>
           <div class="brand-sub" data-i18n="brandSub">Smart Business Management</div>
         </div>
       </div>
@@ -26,18 +55,17 @@
   </header>
 
   <main class="container main-content">
-    <!-- Горна картичка во духот на EDSOFT -->
     <section class="hero-card">
       <div class="hero-copy">
         <span class="hero-pill" data-i18n="heroPill">✨ 7 ДЕНА БЕСПЛАТНО • ЕДЕН СИСТЕМ ЗА СЕ</span>
         <h1 data-i18n="heroTitle">ПОВЕЌЕ КОНТРОЛА. ПОЛЕСНО РАБОТЕЊЕ.</h1>
         <p data-i18n="heroDesc">
-          Преглед на маси со 3D волумен и столчиња по зони — кликни на маса за статус, или избриши ја ако ја нема во локалот.
+          Архитектонски план одозгора со 3D волумен — кликни маса за статус, помести ја со стрелките или избриши ја ако ја нема во локалот.
         </p>
 
         <div class="hero-actions">
-          <button id="resetDemoBtn" class="btn-gold" data-i18n="resetBtn">
-            ↻ Врати 1–9 маси
+          <button id="resetDemoBtn" type="button" class="btn-gold" data-i18n="resetBtn">
+            ↻ Врати почетен план
           </button>
           <span class="hero-note" data-i18n="heroNote">Зелена = Слободна • Црвена = Зафатена • Жолта = Резервирана</span>
         </div>
@@ -59,12 +87,11 @@
       </div>
     </section>
 
-    <!-- Контроли: зони + додавање нова маса -->
     <section class="toolbar-card">
       <div class="zone-filters" id="zoneFilters">
-        <button class="zone-btn active" data-zone="all" data-i18n="zoneAll">Сите зони</button>
-        <button class="zone-btn" data-zone="sala" data-i18n="zoneSala">Сала</button>
-        <button class="zone-btn" data-zone="terasa" data-i18n="zoneTerasa">Тераса</button>
+        <button class="zone-btn active" type="button" data-zone="all" data-i18n="zoneAll">Сите зони</button>
+        <button class="zone-btn" type="button" data-zone="sala" data-i18n="zoneSala">Сала</button>
+        <button class="zone-btn" type="button" data-zone="terasa" data-i18n="zoneTerasa">Тераса</button>
       </div>
 
       <form id="addTableForm" class="add-table-form">
@@ -93,11 +120,25 @@
       </form>
     </section>
 
-    <!-- 3D Мапа со маси (како на сликата) -->
     <section class="floorplan-panel">
-      <div id="tablesGrid" class="tables-3d-grid"></div>
+      <div class="arch-legend">
+        <span class="zone-tag sala" data-i18n="zoneSala">Сала</span>
+        <span class="zone-tag terasa" data-i18n="zoneTerasa">Тераса</span>
+        <span class="arch-hint" data-i18n="archHint">Клик на маса = статус • ← ↑ ↓ → = поместување • × = бришење</span>
+      </div>
+
+      <div id="archFloorplan" class="arch-floorplan">
+        <div class="arch-zone-band arch-zone-sala">
+          <span class="arch-zone-title" data-i18n="zoneSala">Сала</span>
+        </div>
+        <div class="arch-zone-band arch-zone-terasa">
+          <span class="arch-zone-title" data-i18n="zoneTerasa">Тераса</span>
+        </div>
+        <div id="tablesLayer" class="tables-layer"></div>
+      </div>
+
       <div id="emptyState" class="empty-state hidden" data-i18n="emptyState">
-        Нема маси во оваа зона. Додади нова маса или врати ги почетните.
+        Нема маси во оваа зона. Додади нова маса или врати го почетниот план.
       </div>
     </section>
   </main>
