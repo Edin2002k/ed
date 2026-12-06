@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EDSOFT — Smart Business Management</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <div class="ed-app">
-    <!-- LEFT DARK NAVY SIDEBAR (EXACTLY AS IN LAPTOP SCREEN) -->
+    <!-- LEFT DARK NAVY SIDEBAR -->
     <aside class="ed-sidebar">
       <div class="ed-brand">
         <svg viewBox="0 0 88 58" width="44" height="30" fill="none" aria-hidden="true">
@@ -68,6 +68,11 @@
         </button>
       </nav>
 
+      <div class="ed-backend-box">
+        <div class="be-line" id="backendBadgeText">Backend: Local + /api</div>
+        <button type="button" class="be-sync-btn" id="syncBackendBtn">Синхронизирај API</button>
+      </div>
+
       <div class="ed-trial-pill" id="openPricingSide">
         <span>🎁</span>
         <span id="sideTrialLabel">7 ДЕНА БЕСПЛАТНО</span>
@@ -93,12 +98,16 @@
             <button type="button" class="lf-btn" data-lang="en">🇬🇧 EN</button>
           </div>
 
-          <button type="button" class="bell-btn" id="bellBtn" title="Известувања">
-            🔔<span class="bell-badge" id="bellCount">3</span>
+          <button type="button" class="login-top-btn" id="openLoginModalBtn">
+            🔐 <span id="topLoginBtnText">Најава</span>
           </button>
 
-          <div class="user-chip" id="openAuthTrigger">
-            <div class="avatar-circle">И</div>
+          <button type="button" class="bell-btn" id="bellBtn" title="Известувања">
+            🔔<span class="bell-badge" id="bellCount">2</span>
+          </button>
+
+          <div class="user-chip" id="openLoginModalChip">
+            <div class="avatar-circle" id="userAvatarLetter">И</div>
             <div class="user-meta">
               <small id="welcomePrefix">Добредојде,</small>
               <strong id="userNameDisplay">Иван</strong>
@@ -108,7 +117,7 @@
         </div>
       </header>
 
-      <!-- 4 COLOR KPI CARDS (BLUE, PURPLE, GREEN, GOLD) -->
+      <!-- 4 COLOR KPI CARDS -->
       <section class="kpi-row">
         <div class="kpi-card blue">
           <span class="kpi-label" id="kpiFreeLabel">Слободни места</span>
@@ -128,7 +137,7 @@
         </div>
       </section>
 
-      <!-- VIEW 1: ПОЧЕТНА (EXACT 2-COLUMN DASHBOARD FROM POSTER) -->
+      <!-- VIEW 1: ПОЧЕТНА (DIRECT ACCESS TO TABLES, EXPENSES & SHIFT PLAN) -->
       <section class="view-section active" id="view-home">
         <div class="dashboard-split">
           <!-- LEFT: РАСПОРЕД НА МАСИ -->
@@ -144,21 +153,27 @@
               <button type="button" class="z-tab" data-zone="all" id="zoneAllBtn">Сите</button>
             </div>
 
-            <!-- 3x3 / LIVE INTERACTIVE TABLE GRID LIKE POSTER -->
             <div class="poster-tables-grid" id="posterTablesGrid"></div>
           </div>
 
-          <!-- RIGHT: ДНЕВНИ ТРОШОЦИ + ПЛАН ЗА СМЕНА -->
+          <!-- RIGHT: ДНЕВНИ ТРОШОЦИ + БРЗО ДОДАВАЊЕ + ПЛАН ЗА СМЕНА -->
           <div class="right-stack">
             <div class="white-card">
               <div class="card-header-row">
                 <h2 id="expCardHeading">Дневни трошоци</h2>
-                <button type="button" class="quick-link" data-jump="expenses" id="quickAddExpBtn">+ Внеси</button>
+                <button type="button" class="quick-link" data-jump="expenses" id="quickAddExpBtn">Сите →</button>
               </div>
               <div class="exp-hero-row">
                 <strong class="exp-big" id="expCardTotal">12.450 ден.</strong>
                 <span class="exp-growth">↑ +12%</span>
               </div>
+
+              <!-- DIRECT QUICK EXPENSE ADD RIGHT ON HOME -->
+              <form class="compact-add-row" id="quickExpenseForm">
+                <input type="text" id="quickExpTitle" class="ed-input sm" required placeholder="Опис (на пр. Кафе)" />
+                <input type="number" id="quickExpAmount" class="ed-input sm amt" min="1" required placeholder="Износ" />
+                <button type="submit" class="primary-blue-btn sm" id="quickExpSubmit">+ Додај</button>
+              </form>
 
               <div class="week-chart" id="weekBars"></div>
               <div class="week-labels" id="weekLabels">
@@ -172,16 +187,23 @@
                   <span class="shift-ico">📅</span>
                   <h2 id="shiftCardHeading">План за смена</h2>
                 </div>
-                <button type="button" class="quick-link" data-jump="reservations" id="quickShiftBtn">Уреди</button>
+                <button type="button" class="quick-link" data-jump="reservations" id="quickShiftBtn">Сите →</button>
               </div>
               <p class="shift-line" id="shiftHoursText">Смена: 14:00 – 22:00</p>
               <p class="shift-note" id="shiftNoteText">Забелешка: Резервирани 2 маси</p>
+
+              <!-- DIRECT QUICK PLAN / RESERVATION ADD RIGHT ON HOME -->
+              <form class="compact-add-row" id="quickPlanForm">
+                <input type="text" id="quickPlanText" class="ed-input sm" required placeholder="Нова резервација или задача..." />
+                <input type="time" id="quickPlanTime" class="ed-input sm time-in" value="20:00" />
+                <button type="submit" class="primary-blue-btn sm" id="quickPlanSubmit">+ Додај</button>
+              </form>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 2: МАСИ (FULL FLOOR MANAGER) -->
+      <!-- VIEW 2: МАСИ -->
       <section class="view-section" id="view-tables">
         <div class="white-card">
           <div class="card-header-row">
@@ -253,11 +275,21 @@
         </div>
       </section>
 
-      <!-- VIEW 5: ИЗВЕШТАИ -->
+      <!-- VIEW 5: ИЗВЕШТАИ + BACKEND DATA -->
       <section class="view-section" id="view-reports">
         <div class="white-card">
-          <h2 id="repTitle">Дневен извештај</h2>
+          <div class="card-header-row">
+            <h2 id="repTitle">Дневен извештај & Backend податоци</h2>
+            <button type="button" class="add-mini-btn" id="refreshBackendBtn">Освежи Backend податоци</button>
+          </div>
           <div class="report-cards" id="reportSummary"></div>
+          <div class="backend-json-box">
+            <div class="be-box-head">
+              <strong id="backendDataTitle">Backend Data Payload (/api/state)</strong>
+              <span class="be-status-pill" id="backendSyncStatus">Локална меморија подготвена</span>
+            </div>
+            <pre class="be-code" id="backendPayloadPreview"></pre>
+          </div>
         </div>
       </section>
 
@@ -285,6 +317,34 @@
           </div>
         </div>
       </section>
+    </div>
+  </div>
+
+  <!-- MODAL: LOGIN -->
+  <div class="modal-bg hidden" id="loginModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="loginModalTitle">Најава во EDSOFT</h3>
+        <button type="button" class="close-x" data-close="loginModal">&times;</button>
+      </div>
+      <p class="muted-sub" id="loginModalSub">Најави се со сметка или користи демо пристап (/api/auth/login).</p>
+      <form id="loginForm">
+        <label class="ed-lbl" id="lblLoginEmail">Е-пошта или корисник</label>
+        <input type="text" id="loginEmail" class="ed-input full" value="ivan@edsoft.mk" required />
+
+        <label class="ed-lbl" id="lblLoginPass">Лозинка</label>
+        <input type="password" id="loginPassword" class="ed-input full" value="Edsoft2026!" required />
+
+        <p class="login-msg" id="loginFeedback"></p>
+
+        <div class="modal-foot between">
+          <button type="button" class="ghost-btn" id="logoutBtn">Одјави се</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="ghost-btn" data-close="loginModal" id="cancelLoginBtn">Откажи</button>
+            <button type="submit" class="primary-blue-btn" id="submitLoginBtn">Најави се</button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -353,4 +413,15 @@
     <div class="modal-box modal-wide">
       <div class="modal-head">
         <div>
-          <h3 id="pricingTitle">EDSOFT
+          <h3 id="pricingTitle">EDSOFT — 7 дена бесплатно</h3>
+          <p class="muted-sub" id="pricingSub">Одбери пакет по 7-дневниот бесплатен пробен период.</p>
+        </div>
+        <button type="button" class="close-x" data-close="pricingModal">&times;</button>
+      </div>
+      <div class="plans-3" id="pricingGrid"></div>
+    </div>
+  </div>
+
+  <script src="app.js?v=9"></script>
+</body>
+</html>
