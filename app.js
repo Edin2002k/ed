@@ -1,17 +1,25 @@
-const STORAGE_KEY = "edsoft_live3d_workspace_v6";
+const STORAGE_KEY = "edsoft_poster_ui_v7";
 const API_BASE = "";
 
 const I18N = {
   mk: {
-    trialBadge: "7 дена бесплатен тест",
-    tabTables: "Маси и Слободни Места",
-    tabExpenses: "Дневни Трошоци",
-    tabPlanner: "Дневен План",
+    brandSub: "Smart Business Management",
+    sidebarLead: "Дигитален асистент за вашиот угостителски објект.",
+    tabTables: "Маси",
+    tabExpenses: "Трошоци",
+    tabPlanner: "План за смена",
+    promoTitle: "7 ДЕНА БЕСПЛАТНО",
+    promoDesc: "990 • 1.990 • 2.990 МКД",
+    ribbonTrial: "7 ДЕНА БЕСПЛАТНО",
+    pillar1: "Маси и резервации",
+    pillar2: "Дневни трошоци",
+    pillar3: "План за смена",
+    venueName: "Ресторан „Камелот“",
+    welcomeBadge: "Добредојде, Иван",
     guestStatus: "Гостин / Локален режим",
     signedInPrefix: "Најавен:",
-    authBtn: "Најава / Активација",
-    pricingBtn: "Пакети и Цени",
-    mainHeading: "Дневен преглед на локалот",
+    authBtn: "Најава",
+    pricingBtn: "7 ДЕНА БЕСПЛАТНО",
     resetBtn: "Ресетирај Демо",
     backendReady: "Backend: Express API + Security Layer",
     freeSeats: "Слободни места",
@@ -22,14 +30,16 @@ const I18N = {
     totalCapacitySub: (n) => `Капацитет: ${n} места`,
     dailyExpenses: "Дневни трошоци",
     expensesCountSub: (n) => `${n} ставки денес`,
-    tablesHeading: "Распоред на маси во живо",
-    tablesHint: "Влечи маса за распоред во живо или кликни за брза промена.",
+    tablesHeading: "Распоред на маси",
+    tablesHint: "Влечи маса во живо или кликни за статус.",
     zoneAll: "Сите",
     zoneHall: "Сала",
     zoneTerrace: "Тераса",
-    view3d: "3D Во живо",
+    view3d: "3D План",
     viewCards: "Картички",
     addTableBtn: "+ Додај маса",
+    goPlannerLink: "Отвори план →",
+    shiftWindow: "Смена: 14:00 – 22:00",
     status: { free: "Слободна", occupied: "Зафатена", reserved: "Резервирана" },
     zones: { hall: "Сала", terrace: "Тераса" },
     seatsLabel: "столчиња",
@@ -50,7 +60,7 @@ const I18N = {
     addPlanBtn: "+ Додај",
     deleteBtn: "Избриши",
     deleteTableBtn: "Избриши маса",
-    pricingTitle: "Пакети и Цени — edsoft",
+    pricingTitle: "Пакети и Цени — EDSOFT",
     pricingSubtitle: "7 дена бесплатен пробен период пред секој пакет.",
     monthly: "Месечно",
     yearly: "Годишно (2 месеци гратис)",
@@ -97,7 +107,7 @@ const I18N = {
     saveBtn: "Зачувај",
     addTableModalTitle: "Додај маса",
     newTableNameLabel: "Име / број на маса",
-    newTableNamePlaceholder: "На пр. Маса 9",
+    newTableNamePlaceholder: "На пр. 9",
     newTableZoneLabel: "Зона",
     newTableSeatsLabel: "Столчиња",
     confirmAddBtn: "Додај",
@@ -111,37 +121,46 @@ const I18N = {
     locale: "mk-MK",
     seed: {
       tables: [
-        { id: "t1", name: "Маса 1", zone: "hall", seats: 4, status: "occupied", guests: 4, note: "", x: 24, y: 20 },
-        { id: "t2", name: "Маса 2", zone: "hall", seats: 6, status: "reserved", guests: 0, note: "20:00 — Резервација Марко", x: 70, y: 20 },
-        { id: "t3", name: "Маса 3", zone: "hall", seats: 4, status: "free", guests: 0, note: "", x: 24, y: 44 },
-        { id: "t4", name: "Маса 4", zone: "hall", seats: 8, status: "free", guests: 0, note: "", x: 70, y: 44 },
-        { id: "t5", name: "Тераса 1", zone: "terrace", seats: 4, status: "occupied", guests: 2, note: "", x: 16, y: 79 },
-        { id: "t6", name: "Тераса 2", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 39, y: 79 },
-        { id: "t7", name: "Тераса 3", zone: "terrace", seats: 6, status: "reserved", guests: 0, note: "21:30 — Прослава", x: 63, y: 79 },
-        { id: "t8", name: "Тераса 4", zone: "terrace", seats: 2, status: "free", guests: 0, note: "", x: 85, y: 79 }
+        { id: "t1", name: "1", zone: "hall", seats: 4, status: "occupied", guests: 4, note: "", x: 20, y: 22 },
+        { id: "t2", name: "2", zone: "hall", seats: 4, status: "reserved", guests: 0, note: "20:00 — Резервација", x: 50, y: 22 },
+        { id: "t3", name: "3", zone: "hall", seats: 4, status: "free", guests: 0, note: "", x: 80, y: 22 },
+        { id: "t4", name: "4", zone: "hall", seats: 4, status: "free", guests: 0, note: "", x: 20, y: 45 },
+        { id: "t5", name: "5", zone: "hall", seats: 4, status: "occupied", guests: 2, note: "", x: 50, y: 45 },
+        { id: "t6", name: "6", zone: "hall", seats: 4, status: "reserved", guests: 0, note: "20:30 — Резервација", x: 80, y: 45 },
+        { id: "t7", name: "7", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 20, y: 79 },
+        { id: "t8", name: "8", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 50, y: 79 },
+        { id: "t9", name: "9", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 80, y: 79 }
       ],
       expenses: [
         { id: "e1", title: "Набавка пијалоци", category: "supplies", amount: 5200 },
-        { id: "e2", title: "Намирници за кујна", category: "supplies", amount: 6400 },
+        { id: "e2", title: "Намирници за кујна", category: "supplies", amount: 6150 },
         { id: "e3", title: "Дневни ситни трошоци", category: "other", amount: 1100 }
       ],
       plans: [
-        { id: "p1", text: "Потврда на вечерни резервации", time: "17:00", done: true },
+        { id: "p1", text: "Резервирани 2 маси", time: "14:00", done: false },
         { id: "p2", text: "Нарачка на кафе и пијалоци", time: "18:30", done: false },
-        { id: "p3", text: "Збир на дневни трошоци", time: "23:15", done: false }
+        { id: "p3", text: "Збир на дневни трошоци", time: "22:00", done: false }
       ]
     }
   },
   sq: {
-    trialBadge: "7 ditë provë falas",
-    tabTables: "Tavolina dhe Vende të Lira",
-    tabExpenses: "Shpenzime Ditore",
-    tabPlanner: "Plani Ditor",
+    brandSub: "Smart Business Management",
+    sidebarLead: "Asistent dixhital për lokalin tuaj.",
+    tabTables: "Tavolina",
+    tabExpenses: "Shpenzime",
+    tabPlanner: "Plani i turnit",
+    promoTitle: "7 DITË FALAS",
+    promoDesc: "990 • 1.990 • 2.990 MKD",
+    ribbonTrial: "7 DITË FALAS",
+    pillar1: "Tavolina & rezervime",
+    pillar2: "Shpenzime ditore",
+    pillar3: "Plani i turnit",
+    venueName: "Restorant „Kamelot“",
+    welcomeBadge: "Mirë se vini, Ivan",
     guestStatus: "Vizitor / Modalitet lokal",
     signedInPrefix: "Kyçur:",
-    authBtn: "Kyçje / Aktivizim",
-    pricingBtn: "Paketat dhe Çmimet",
-    mainHeading: "Pasqyra ditore e lokalit",
+    authBtn: "Kyçje",
+    pricingBtn: "7 DITË FALAS",
     resetBtn: "Rivendos Demo",
     backendReady: "Backend: Express API + Security Layer",
     freeSeats: "Vende të lira",
@@ -152,14 +171,16 @@ const I18N = {
     totalCapacitySub: (n) => `Kapaciteti: ${n} vende`,
     dailyExpenses: "Shpenzime ditore",
     expensesCountSub: (n) => `${n} zëra sot`,
-    tablesHeading: "Plani i tavolinave live",
-    tablesHint: "Zvarrit tavolinën për pozicion ose kliko për ndryshim të shpejtë.",
+    tablesHeading: "Plani i tavolinave",
+    tablesHint: "Zvarrit tavolinën live ose kliko për status.",
     zoneAll: "Të gjitha",
     zoneHall: "Salla",
     zoneTerrace: "Tarraca",
-    view3d: "3D Live",
+    view3d: "3D Plan",
     viewCards: "Kartela",
     addTableBtn: "+ Shto tavolinë",
+    goPlannerLink: "Hap planin →",
+    shiftWindow: "Turni: 14:00 – 22:00",
     status: { free: "E lirë", occupied: "E zënë", reserved: "E rezervuar" },
     zones: { hall: "Salla", terrace: "Tarraca" },
     seatsLabel: "vende",
@@ -180,7 +201,7 @@ const I18N = {
     addPlanBtn: "+ Shto",
     deleteBtn: "Fshi",
     deleteTableBtn: "Fshi tavolinën",
-    pricingTitle: "Paketat dhe Çmimet — edsoft",
+    pricingTitle: "Paketat dhe Çmimet — EDSOFT",
     pricingSubtitle: "7 ditë provë falas para çdo pakete.",
     monthly: "Mujore",
     yearly: "Vjetore (2 muaj falas)",
@@ -227,7 +248,7 @@ const I18N = {
     saveBtn: "Ruaj",
     addTableModalTitle: "Shto tavolinë",
     newTableNameLabel: "Emri / numri i tavolinës",
-    newTableNamePlaceholder: "P.sh. Tavolina 9",
+    newTableNamePlaceholder: "P.sh. 9",
     newTableZoneLabel: "Zona",
     newTableSeatsLabel: "Vende",
     confirmAddBtn: "Shto",
@@ -241,37 +262,46 @@ const I18N = {
     locale: "sq-AL",
     seed: {
       tables: [
-        { id: "t1", name: "Tavolina 1", zone: "hall", seats: 4, status: "occupied", guests: 4, note: "", x: 24, y: 20 },
-        { id: "t2", name: "Tavolina 2", zone: "hall", seats: 6, status: "reserved", guests: 0, note: "20:00 — Rezervim", x: 70, y: 20 },
-        { id: "t3", name: "Tavolina 3", zone: "hall", seats: 4, status: "free", guests: 0, note: "", x: 24, y: 44 },
-        { id: "t4", name: "Tavolina 4", zone: "hall", seats: 8, status: "free", guests: 0, note: "", x: 70, y: 44 },
-        { id: "t5", name: "Tarraca 1", zone: "terrace", seats: 4, status: "occupied", guests: 2, note: "", x: 16, y: 79 },
-        { id: "t6", name: "Tarraca 2", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 39, y: 79 },
-        { id: "t7", name: "Tarraca 3", zone: "terrace", seats: 6, status: "reserved", guests: 0, note: "21:30 — Festë", x: 63, y: 79 },
-        { id: "t8", name: "Tarraca 4", zone: "terrace", seats: 2, status: "free", guests: 0, note: "", x: 85, y: 79 }
+        { id: "t1", name: "1", zone: "hall", seats: 4, status: "occupied", guests: 4, note: "", x: 20, y: 22 },
+        { id: "t2", name: "2", zone: "hall", seats: 4, status: "reserved", guests: 0, note: "20:00 — Rezervim", x: 50, y: 22 },
+        { id: "t3", name: "3", zone: "hall", seats: 4, status: "free", guests: 0, note: "", x: 80, y: 22 },
+        { id: "t4", name: "4", zone: "hall", seats: 4, status: "free", guests: 0, note: "", x: 20, y: 45 },
+        { id: "t5", name: "5", zone: "hall", seats: 4, status: "occupied", guests: 2, note: "", x: 50, y: 45 },
+        { id: "t6", name: "6", zone: "hall", seats: 4, status: "reserved", guests: 0, note: "20:30 — Rezervim", x: 80, y: 45 },
+        { id: "t7", name: "7", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 20, y: 79 },
+        { id: "t8", name: "8", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 50, y: 79 },
+        { id: "t9", name: "9", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 80, y: 79 }
       ],
       expenses: [
         { id: "e1", title: "Furnizim pije", category: "supplies", amount: 5200 },
-        { id: "e2", title: "Ushqime për kuzhinë", category: "supplies", amount: 6400 },
+        { id: "e2", title: "Ushqime për kuzhinë", category: "supplies", amount: 6150 },
         { id: "e3", title: "Shpenzime të vogla", category: "other", amount: 1100 }
       ],
       plans: [
-        { id: "p1", text: "Konfirmimi i rezervimeve", time: "17:00", done: true },
+        { id: "p1", text: "2 tavolina të rezervuara", time: "14:00", done: false },
         { id: "p2", text: "Porosi për kafe dhe pije", time: "18:30", done: false },
-        { id: "p3", text: "Përmbledhje shpenzimesh", time: "23:15", done: false }
+        { id: "p3", text: "Përmbledhje shpenzimesh", time: "22:00", done: false }
       ]
     }
   },
   en: {
-    trialBadge: "7-day free trial",
-    tabTables: "Tables & Free Seats",
-    tabExpenses: "Daily Expenses",
-    tabPlanner: "Daily Plan",
+    brandSub: "Smart Business Management",
+    sidebarLead: "Digital assistant for your hospitality venue.",
+    tabTables: "Tables",
+    tabExpenses: "Expenses",
+    tabPlanner: "Shift Plan",
+    promoTitle: "7 DAYS FREE",
+    promoDesc: "990 • 1.990 • 2.990 MKD",
+    ribbonTrial: "7 DAYS FREE",
+    pillar1: "Tables & bookings",
+    pillar2: "Daily expenses",
+    pillar3: "Shift plan",
+    venueName: "Restaurant „Camelot“",
+    welcomeBadge: "Welcome, Ivan",
     guestStatus: "Guest / Local mode",
     signedInPrefix: "Signed in:",
-    authBtn: "Sign In / Activate",
-    pricingBtn: "Plans & Pricing",
-    mainHeading: "Daily venue overview",
+    authBtn: "Sign In",
+    pricingBtn: "7 DAYS FREE",
     resetBtn: "Reset Demo",
     backendReady: "Backend: Express API + Security Layer",
     freeSeats: "Free seats",
@@ -282,14 +312,16 @@ const I18N = {
     totalCapacitySub: (n) => `Capacity: ${n} seats`,
     dailyExpenses: "Daily expenses",
     expensesCountSub: (n) => `${n} items today`,
-    tablesHeading: "Live floor plan",
-    tablesHint: "Drag any table to arrange live or click for quick status updates.",
+    tablesHeading: "Floor plan",
+    tablesHint: "Drag any table live or click to update status.",
     zoneAll: "All",
     zoneHall: "Hall",
     zoneTerrace: "Terrace",
-    view3d: "3D Live",
+    view3d: "3D Plan",
     viewCards: "Cards",
     addTableBtn: "+ Add table",
+    goPlannerLink: "Open plan →",
+    shiftWindow: "Shift: 14:00 – 22:00",
     status: { free: "Free", occupied: "Occupied", reserved: "Reserved" },
     zones: { hall: "Hall", terrace: "Terrace" },
     seatsLabel: "seats",
@@ -310,7 +342,7 @@ const I18N = {
     addPlanBtn: "+ Add",
     deleteBtn: "Delete",
     deleteTableBtn: "Delete table",
-    pricingTitle: "Plans & Pricing — edsoft",
+    pricingTitle: "Plans & Pricing — EDSOFT",
     pricingSubtitle: "7-day free trial before any paid plan.",
     monthly: "Monthly",
     yearly: "Yearly (2 months free)",
@@ -357,7 +389,7 @@ const I18N = {
     saveBtn: "Save",
     addTableModalTitle: "Add table",
     newTableNameLabel: "Table name / number",
-    newTableNamePlaceholder: "e.g. Table 9",
+    newTableNamePlaceholder: "e.g. 9",
     newTableZoneLabel: "Zone",
     newTableSeatsLabel: "Seats",
     confirmAddBtn: "Add",
@@ -371,24 +403,25 @@ const I18N = {
     locale: "en-US",
     seed: {
       tables: [
-        { id: "t1", name: "Table 1", zone: "hall", seats: 4, status: "occupied", guests: 4, note: "", x: 24, y: 20 },
-        { id: "t2", name: "Table 2", zone: "hall", seats: 6, status: "reserved", guests: 0, note: "20:00 — Booking", x: 70, y: 20 },
-        { id: "t3", name: "Table 3", zone: "hall", seats: 4, status: "free", guests: 0, note: "", x: 24, y: 44 },
-        { id: "t4", name: "Table 4", zone: "hall", seats: 8, status: "free", guests: 0, note: "", x: 70, y: 44 },
-        { id: "t5", name: "Terrace 1", zone: "terrace", seats: 4, status: "occupied", guests: 2, note: "", x: 16, y: 79 },
-        { id: "t6", name: "Terrace 2", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 39, y: 79 },
-        { id: "t7", name: "Terrace 3", zone: "terrace", seats: 6, status: "reserved", guests: 0, note: "21:30 — Event", x: 63, y: 79 },
-        { id: "t8", name: "Terrace 4", zone: "terrace", seats: 2, status: "free", guests: 0, note: "", x: 85, y: 79 }
+        { id: "t1", name: "1", zone: "hall", seats: 4, status: "occupied", guests: 4, note: "", x: 20, y: 22 },
+        { id: "t2", name: "2", zone: "hall", seats: 4, status: "reserved", guests: 0, note: "20:00 — Booking", x: 50, y: 22 },
+        { id: "t3", name: "3", zone: "hall", seats: 4, status: "free", guests: 0, note: "", x: 80, y: 22 },
+        { id: "t4", name: "4", zone: "hall", seats: 4, status: "free", guests: 0, note: "", x: 20, y: 45 },
+        { id: "t5", name: "5", zone: "hall", seats: 4, status: "occupied", guests: 2, note: "", x: 50, y: 45 },
+        { id: "t6", name: "6", zone: "hall", seats: 4, status: "reserved", guests: 0, note: "20:30 — Booking", x: 80, y: 45 },
+        { id: "t7", name: "7", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 20, y: 79 },
+        { id: "t8", name: "8", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 50, y: 79 },
+        { id: "t9", name: "9", zone: "terrace", seats: 4, status: "free", guests: 0, note: "", x: 80, y: 79 }
       ],
       expenses: [
         { id: "e1", title: "Beverage restock", category: "supplies", amount: 5200 },
-        { id: "e2", title: "Kitchen ingredients", category: "supplies", amount: 6400 },
+        { id: "e2", title: "Kitchen ingredients", category: "supplies", amount: 6150 },
         { id: "e3", title: "Daily misc costs", category: "other", amount: 1100 }
       ],
       plans: [
-        { id: "p1", text: "Confirm evening reservations", time: "17:00", done: true },
+        { id: "p1", text: "2 tables reserved", time: "14:00", done: false },
         { id: "p2", text: "Order coffee & drinks", time: "18:30", done: false },
-        { id: "p3", text: "Check daily expense total", time: "23:15", done: false }
+        { id: "p3", text: "Check daily expense total", time: "22:00", done: false }
       ]
     }
   }
@@ -442,31 +475,38 @@ function esc(str) {
     .replaceAll('"', "&quot;");
 }
 
-function renderChairsHtml(count) {
+function chairsHtml(count) {
   const safe = Math.max(1, Math.min(4, Number(count) || 2));
-  let out = "";
-  for (let i = 0; i < safe; i++) {
-    out += '<span class="chair-3d"></span>';
-  }
-  return out;
+  let s = "";
+  for (let i = 0; i < safe; i++) s += '<span class="p-chair"></span>';
+  return s;
 }
 
 function renderAll() {
   const t = I18N[state.lang];
   document.documentElement.lang = state.lang;
 
-  document.querySelectorAll(".lang-pill").forEach((b) => {
+  document.querySelectorAll(".lang-flag-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.lang === state.lang);
   });
 
-  document.getElementById("trialBadge").textContent = t.trialBadge;
+  document.getElementById("brandSubLabel").textContent = t.brandSub;
+  document.getElementById("sidebarLeadText").textContent = t.sidebarLead;
   document.getElementById("tabTablesText").textContent = t.tabTables;
   document.getElementById("tabExpensesText").textContent = t.tabExpenses;
   document.getElementById("tabPlannerText").textContent = t.tabPlanner;
-  document.getElementById("mainHeading").textContent = t.mainHeading;
-  document.getElementById("resetDemoBtn").textContent = t.resetBtn;
+  document.getElementById("promoTitleText").textContent = t.promoTitle;
+  document.getElementById("promoDescText").textContent = t.promoDesc;
+  document.getElementById("ribbonTrialText").textContent = t.ribbonTrial;
+  document.getElementById("pillar1Text").textContent = t.pillar1;
+  document.getElementById("pillar2Text").textContent = t.pillar2;
+  document.getElementById("pillar3Text").textContent = t.pillar3;
+
+  document.getElementById("venueNameDisplay").textContent = t.venueName;
+  document.getElementById("welcomeBadge").textContent = t.welcomeBadge;
   document.getElementById("openAuthBtn").textContent = t.authBtn;
   document.getElementById("openPricingBtn").textContent = t.pricingBtn;
+  document.getElementById("resetDemoBtn").textContent = t.resetBtn;
   document.getElementById("backendStatusIndicator").textContent = t.backendReady;
 
   document.getElementById("authStatusText").textContent = state.user
@@ -474,10 +514,10 @@ function renderAll() {
     : t.guestStatus;
 
   document.getElementById("currentDateLabel").textContent = new Date().toLocaleDateString(t.locale, {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric"
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric"
   });
 
   renderKpis();
@@ -513,15 +553,24 @@ function renderKpis() {
   document.getElementById("totalCapacitySub").textContent = t.totalCapacitySub(totalSeats);
 
   document.getElementById("metricExpensesLabel").textContent = t.dailyExpenses;
-  document.getElementById("totalExpensesValue").textContent = `${fmt(expSum)} МКД`;
+  document.getElementById("totalExpensesValue").textContent = `${fmt(expSum)} ден.`;
   document.getElementById("expensesCountSub").textContent = t.expensesCountSub(state.expenses.length);
+
+  document.getElementById("widgetExpTitle").textContent = t.dailyExpenses;
+  document.getElementById("widgetExpTotal").textContent = `${fmt(expSum)} ден.`;
+
+  const ratios = [0.42, 0.56, 0.48, 0.72, 0.64, 0.92, 0.84];
+  const chart = document.getElementById("expenseBarsChart");
+  chart.innerHTML = ratios
+    .map((r) => `<div class="m-bar" style="height:${Math.round(r * 100)}%"></div>`)
+    .join("");
 }
 
 function renderTabs() {
-  document.querySelectorAll(".nav-item").forEach((b) => {
+  document.querySelectorAll(".poster-nav-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.tab === state.activeTab);
   });
-  document.querySelectorAll(".tab-panel").forEach((p) => {
+  document.querySelectorAll(".poster-tab-panel").forEach((p) => {
     p.classList.toggle("active", p.id === `panel-${state.activeTab}`);
   });
 }
@@ -536,122 +585,109 @@ function renderTables() {
   document.getElementById("view3dBtn").textContent = t.view3d;
   document.getElementById("viewCardsBtn").textContent = t.viewCards;
   document.getElementById("openAddTableBtn").textContent = t.addTableBtn;
-
-  document.getElementById("legFree").textContent = t.status.free;
-  document.getElementById("legOcc").textContent = t.status.occupied;
-  document.getElementById("legRes").textContent = t.status.reserved;
   document.getElementById("hallDeckLabel").textContent = t.zoneHall;
   document.getElementById("terraceDeckLabel").textContent = t.zoneTerrace;
 
-  document.querySelectorAll(".zone-btn").forEach((b) => {
+  document.querySelectorAll(".pill-opt").forEach((b) => {
     b.classList.toggle("active", b.dataset.zone === state.zoneFilter);
   });
 
   const viewMode = state.viewMode || "live3d";
-  document.querySelectorAll(".view-btn").forEach((b) => {
+  document.querySelectorAll(".view-opt").forEach((b) => {
     b.classList.toggle("active", b.dataset.view === viewMode);
   });
 
-  const liveWrap = document.getElementById("liveFloorWrap");
+  const stage = document.getElementById("liveFloorStage");
   const grid = document.getElementById("tablesGrid");
-  liveWrap.classList.toggle("hidden", viewMode !== "live3d");
+  stage.classList.toggle("hidden", viewMode !== "live3d");
   grid.classList.toggle("hidden", viewMode !== "cards");
 
-  const list = state.tables.filter(
-    (tbl) => state.zoneFilter === "all" || tbl.zone === state.zoneFilter
-  );
-
-  // Render 3D Live Floor
   document.getElementById("hallDeck").style.display =
     state.zoneFilter === "terrace" ? "none" : "block";
   document.getElementById("terraceDeck").style.display =
     state.zoneFilter === "hall" ? "none" : "block";
 
+  const list = state.tables.filter(
+    (tbl) => state.zoneFilter === "all" || tbl.zone === state.zoneFilter
+  );
+
   const layer = document.getElementById("liveTablesLayer");
-  const stage = document.getElementById("liveFloorStage");
   layer.innerHTML = "";
 
   list.forEach((tbl, idx) => {
     const seats = Number(tbl.seats) || 4;
-    const leftChairs = Math.ceil(seats / 2);
-    const rightChairs = Math.floor(seats / 2);
-    const x = Number.isFinite(Number(tbl.x)) ? Number(tbl.x) : 22 + (idx % 3) * 28;
+    const leftC = Math.ceil(seats / 2);
+    const rightC = Math.floor(seats / 2);
+    const x = Number.isFinite(Number(tbl.x)) ? Number(tbl.x) : 20 + (idx % 3) * 30;
     const y = Number.isFinite(Number(tbl.y))
       ? Number(tbl.y)
       : tbl.zone === "terrace"
       ? 79
-      : 24 + Math.floor(idx / 3) * 24;
+      : 24 + Math.floor(idx / 3) * 22;
 
     const node = document.createElement("div");
-    node.className = `live-table-3d ${tbl.status}`;
+    node.className = `poster-table-3d ${tbl.status}`;
     node.style.left = `${x}%`;
     node.style.top = `${y}%`;
 
-    const subText =
+    const sub =
       tbl.status === "occupied"
         ? `${tbl.guests}/${seats} ${t.guestsLabel}`
         : `${seats} ${t.seatsLabel}`;
-
-    const pillText = tbl.note ? tbl.note : t.status[tbl.status];
+    const pill = tbl.note ? tbl.note : t.status[tbl.status];
 
     node.innerHTML = `
-      <div class="table-rig">
-        <div class="chairs-side">${renderChairsHtml(leftChairs)}</div>
-        <div class="table-top-3d ${seats >= 6 ? "wide" : ""}">
-          <span class="table-title-3d">${esc(tbl.name)}</span>
-          <span class="table-sub-3d">${esc(subText)}</span>
+      <div class="p-table-rig">
+        <div class="p-chairs">${chairsHtml(leftC)}</div>
+        <div class="p-disc ${seats >= 6 ? "wide" : ""}">
+          <span class="p-t-name">${esc(tbl.name)}</span>
+          <span class="p-t-sub">${esc(sub)}</span>
         </div>
-        <div class="chairs-side">${renderChairsHtml(rightChairs)}</div>
+        <div class="p-chairs">${chairsHtml(rightC)}</div>
       </div>
-      <div class="table-pill-3d" title="${esc(pillText)}">${esc(pillText)}</div>
+      <div class="p-badge-pill" title="${esc(pill)}">${esc(pill)}</div>
     `;
 
     attachDragOrClick(node, tbl, stage);
     layer.appendChild(node);
   });
 
-  // Render Classic Cards
   grid.innerHTML = "";
   list.forEach((tbl) => {
-    const el = document.createElement("div");
-    el.className = `seat-unit ${tbl.status}`;
-    el.addEventListener("click", () => openTableModal(tbl.id));
-
-    const guestsText = tbl.status === "occupied" ? ` • ${tbl.guests} ${t.guestsLabel}` : "";
-    const noteHtml = tbl.note ? `<div class="seat-note">${esc(tbl.note)}</div>` : "";
-
-    el.innerHTML = `
-      <div class="seat-top">
-        <span class="seat-name">${esc(tbl.name)}</span>
-        <span class="seat-zone">${t.zones[tbl.zone] || tbl.zone}</span>
+    const tile = document.createElement("div");
+    tile.className = `card-tile-alt ${tbl.status}`;
+    tile.addEventListener("click", () => openTableModal(tbl.id));
+    tile.innerHTML = `
+      <div class="card-tile-top">
+        <span>${esc(tbl.name)}</span>
+        <span class="card-tile-zone">${t.zones[tbl.zone] || tbl.zone}</span>
       </div>
-      <div class="seat-state">${t.status[tbl.status]}</div>
-      <div class="seat-meta">${tbl.seats} ${t.seatsLabel}${guestsText}</div>
-      ${noteHtml}
+      <div style="font-size:0.78rem;font-weight:800;margin-top:4px;">${t.status[tbl.status]}</div>
+      <div style="font-size:0.76rem;color:var(--ink-dim);margin-top:2px;">${tbl.seats} ${t.seatsLabel}</div>
     `;
-    grid.appendChild(el);
+    grid.appendChild(tile);
   });
 }
 
 function attachDragOrClick(node, tbl, stage) {
-  let startX = 0;
-  let startY = 0;
+  let sx = 0;
+  let sy = 0;
   let moved = false;
-  let dragging = false;
+  let down = false;
 
   node.addEventListener("pointerdown", (e) => {
     if (e.button !== undefined && e.button !== 0) return;
-    dragging = true;
+    down = true;
     moved = false;
-    startX = e.clientX;
-    startY = e.clientY;
+    sx = e.clientX;
+    sy = e.clientY;
     node.classList.add("dragging");
     node.setPointerCapture(e.pointerId);
   });
 
   node.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    if (Math.abs(e.clientX - startX) > 4 || Math.abs(e.clientY - startY) > 4) {
+    if (!down) return;
+    if (Math.abs(e.clientX - sx) > 4 || Math.abs(e.clientY - sy) > 4) {
       moved = true;
     }
     if (!moved) return;
@@ -666,8 +702,8 @@ function attachDragOrClick(node, tbl, stage) {
   });
 
   node.addEventListener("pointerup", (e) => {
-    if (!dragging) return;
-    dragging = false;
+    if (!down) return;
+    down = false;
     node.classList.remove("dragging");
     try {
       node.releasePointerCapture(e.pointerId);
@@ -700,12 +736,12 @@ function renderExpenses() {
   const strip = document.getElementById("categorySummary");
   strip.innerHTML = "";
   Object.keys(t.categories).forEach((k) => {
-    const total = state.expenses
+    const sum = state.expenses
       .filter((e) => e.category === k)
       .reduce((a, b) => a + Number(b.amount || 0), 0);
     const cell = document.createElement("div");
-    cell.className = "breakdown-cell";
-    cell.innerHTML = `<span>${t.categories[k]}</span><strong>${fmt(total)} МКД</strong>`;
+    cell.className = "cat-card";
+    cell.innerHTML = `<span>${t.categories[k]}</span><strong>${fmt(sum)} МКД</strong>`;
     strip.appendChild(cell);
   });
 
@@ -730,16 +766,28 @@ function renderExpenses() {
 
 function renderPlanner() {
   const t = I18N[state.lang];
+  document.getElementById("widgetShiftTitle").textContent = t.tabPlanner;
+  document.getElementById("jumpPlannerBtn").textContent = t.goPlannerLink;
+  document.getElementById("shiftWindowLabel").textContent = t.shiftWindow;
   document.getElementById("plannerHeading").textContent = t.plannerHeading;
   document.getElementById("plannerHint").textContent = t.plannerHint;
   document.getElementById("planText").placeholder = t.planPlaceholder;
   document.getElementById("addPlanBtn").textContent = t.addPlanBtn;
 
+  const mini = document.getElementById("miniShiftPreview");
+  mini.innerHTML = "";
+  state.plans.slice(0, 3).forEach((p) => {
+    const li = document.createElement("li");
+    li.className = "mini-shift-item";
+    li.innerHTML = `<span class="${p.done ? "task-done" : ""}">${esc(p.text)}</span><strong style="color:#b77900;">${esc(p.time || "")}</strong>`;
+    mini.appendChild(li);
+  });
+
   const ul = document.getElementById("plannerList");
   ul.innerHTML = "";
   state.plans.forEach((item) => {
     const li = document.createElement("li");
-    li.className = "task-row";
+    li.className = "task-item";
     li.innerHTML = `
       <label class="task-left">
         <input type="checkbox" ${item.done ? "checked" : ""} />
@@ -781,16 +829,16 @@ function renderPricingModal() {
     card.className = `tier-card ${plan.popular ? "featured" : ""}`;
     card.innerHTML = `
       <div>
-        <div class="seat-top">
+        <div class="tier-top">
           <strong>${esc(plan.name)}</strong>
-          ${plan.popular ? `<span class="version-chip">${t.popular}</span>` : ""}
+          ${plan.popular ? `<span class="ver-pill">${t.popular}</span>` : ""}
         </div>
-        <div class="tier-price">${fmt(price)} <small style="font-size:0.78rem;color:var(--ink-dim);">${unit}</small></div>
+        <div class="tier-price">${fmt(price)} <small style="font-size:0.75rem;color:var(--ink-dim);">${unit}</small></div>
         <ul class="tier-list">
           ${plan.features.map((f) => `<li>• ${esc(f)}</li>`).join("")}
         </ul>
       </div>
-      <button type="button" class="btn btn-amber full-width">${t.startTrialBtn}</button>
+      <button type="button" class="btn btn-indigo full-width">${t.startTrialBtn}</button>
     `;
     card.querySelector("button").addEventListener("click", () => {
       state.selectedPlanId = plan.id;
@@ -845,8 +893,13 @@ function closeModal(id) {
   document.getElementById(id).classList.add("hidden");
 }
 
+function openPricingModal() {
+  renderPricingModal();
+  document.getElementById("pricingModal").classList.remove("hidden");
+}
+
 function bindEvents() {
-  document.querySelectorAll(".lang-pill").forEach((b) => {
+  document.querySelectorAll(".lang-flag-btn").forEach((b) => {
     b.addEventListener("click", () => {
       state = makeSeed(b.dataset.lang);
       saveState();
@@ -854,7 +907,7 @@ function bindEvents() {
     });
   });
 
-  document.querySelectorAll(".nav-item").forEach((b) => {
+  document.querySelectorAll(".poster-nav-btn").forEach((b) => {
     b.addEventListener("click", () => {
       state.activeTab = b.dataset.tab;
       saveState();
@@ -862,7 +915,13 @@ function bindEvents() {
     });
   });
 
-  document.querySelectorAll(".zone-btn").forEach((b) => {
+  document.getElementById("jumpPlannerBtn").addEventListener("click", () => {
+    state.activeTab = "planner";
+    saveState();
+    renderTabs();
+  });
+
+  document.querySelectorAll(".pill-opt").forEach((b) => {
     b.addEventListener("click", () => {
       state.zoneFilter = b.dataset.zone;
       saveState();
@@ -870,7 +929,7 @@ function bindEvents() {
     });
   });
 
-  document.querySelectorAll(".view-btn").forEach((b) => {
+  document.querySelectorAll(".view-opt").forEach((b) => {
     b.addEventListener("click", () => {
       state.viewMode = b.dataset.view;
       saveState();
@@ -983,10 +1042,9 @@ function bindEvents() {
     renderPlanner();
   });
 
-  document.getElementById("openPricingBtn").addEventListener("click", () => {
-    renderPricingModal();
-    document.getElementById("pricingModal").classList.remove("hidden");
-  });
+  document.getElementById("openPricingBtn").addEventListener("click", openPricingModal);
+  document.getElementById("openPricingSideCard").addEventListener("click", openPricingModal);
+  document.getElementById("openPricingBannerBtn").addEventListener("click", openPricingModal);
 
   document.getElementById("billingMonthlyBtn").addEventListener("click", () => {
     state.billingCycle = "monthly";
