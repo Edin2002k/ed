@@ -1,4 +1,5 @@
-const STORAGE_KEY = "edsoft_laptop_exact_v8";
+const STORAGE_KEY = "edsoft_laptop_full_v9";
+const API_BASE = "";
 
 const I18N = {
   mk: {
@@ -9,6 +10,20 @@ const I18N = {
     navReports: "Извештаи",
     navSettings: "Поставки",
     sideTrial: "7 ДЕНА БЕСПЛАТНО",
+    loginBtn: "Најава",
+    logoutBtn: "Одјави се",
+    loggedInAs: (u) => `Најавени како ${u}`,
+    loggedOutMsg: "Одјавени — активен локален/демо режим.",
+    loginTitle: "Најава во EDSOFT",
+    loginSub: "Најави се со сметка или користи демо пристап (/api/auth/login).",
+    lblLoginEmail: "Е-пошта или корисник",
+    lblLoginPass: "Лозинка",
+    submitLogin: "Најави се",
+    syncBtn: "Синхронизирај API",
+    refreshBeBtn: "Освежи Backend податоци",
+    beSyncedLocal: "Локална меморија подготвена",
+    beSyncedOk: "Синхронизирано со /api/state",
+    beSyncedFallback: "Локален режим (нема активен /api сервер)",
     welcomePrefix: "Добредојде,",
     kpiFree: "Слободни места",
     kpiOccupied: "Зафатени маси",
@@ -20,9 +35,12 @@ const I18N = {
     zoneTerrace: "Тераса",
     zoneAll: "Сите",
     expCardHeading: "Дневни трошоци",
-    quickAddExp: "+ Внеси",
+    quickAddExp: "Сите →",
+    quickExpTitlePh: "Опис (на пр. Кафе)",
+    quickExpAmtPh: "Износ",
+    quickPlanPh: "Нова резервација или задача...",
     shiftCardHeading: "План за смена",
-    quickShift: "Уреди",
+    quickShift: "Сите →",
     days: ["Пон", "Вто", "Сре", "Чет", "Пет", "Саб", "Нед"],
     status: { free: "Слободна", occupied: "Зафатена", reserved: "Резервирана" },
     zones: { hall: "Сала", terrace: "Тераса" },
@@ -44,7 +62,7 @@ const I18N = {
     thAmt: "Износ",
     thAct: "Акција",
     delBtn: "Избриши",
-    repTitle: "Дневен извештај",
+    repTitle: "Дневен извештај & Backend податоци",
     setTitle: "Поставки на локалот",
     lblVenue: "Име на локал",
     lblUser: "Име на менаџер",
@@ -106,6 +124,20 @@ const I18N = {
     navReports: "Raportet",
     navSettings: "Cilësimet",
     sideTrial: "7 DITË FALAS",
+    loginBtn: "Kyçje",
+    logoutBtn: "Dil",
+    loggedInAs: (u) => `Kyçur si ${u}`,
+    loggedOutMsg: "U çkyçët — modalitet lokal/demo aktiv.",
+    loginTitle: "Kyçje në EDSOFT",
+    loginSub: "Kyçu me llogari ose përdor qasje demo (/api/auth/login).",
+    lblLoginEmail: "E-mail ose përdoruesi",
+    lblLoginPass: "Fjalëkalimi",
+    submitLogin: "Kyçu",
+    syncBtn: "Sinkronizo API",
+    refreshBeBtn: "Rifresko të dhënat Backend",
+    beSyncedLocal: "Memoria lokale gati",
+    beSyncedOk: "Sinkronizuar me /api/state",
+    beSyncedFallback: "Modalitet lokal (pa server /api aktiv)",
     welcomePrefix: "Mirë se vini,",
     kpiFree: "Vende të lira",
     kpiOccupied: "Tavolina të zëna",
@@ -117,9 +149,12 @@ const I18N = {
     zoneTerrace: "Tarraca",
     zoneAll: "Të gjitha",
     expCardHeading: "Shpenzime ditore",
-    quickAddExp: "+ Shto",
+    quickAddExp: "Të gjitha →",
+    quickExpTitlePh: "Përshkrimi (p.sh. Kafe)",
+    quickExpAmtPh: "Shuma",
+    quickPlanPh: "Rezervim i ri ose detyrë...",
     shiftCardHeading: "Plani i turnit",
-    quickShift: "Ndrysho",
+    quickShift: "Të gjitha →",
     days: ["Hën", "Mar", "Mër", "Enj", "Pre", "Sht", "Die"],
     status: { free: "E lirë", occupied: "E zënë", reserved: "E rezervuar" },
     zones: { hall: "Salla", terrace: "Tarraca" },
@@ -141,7 +176,7 @@ const I18N = {
     thAmt: "Shuma",
     thAct: "Veprimi",
     delBtn: "Fshi",
-    repTitle: "Raporti ditor",
+    repTitle: "Raporti ditor & Të dhënat Backend",
     setTitle: "Cilësimet e lokalit",
     lblVenue: "Emri i lokalit",
     lblUser: "Emri i menaxherit",
@@ -203,6 +238,20 @@ const I18N = {
     navReports: "Reports",
     navSettings: "Settings",
     sideTrial: "7 DAYS FREE",
+    loginBtn: "Login",
+    logoutBtn: "Log out",
+    loggedInAs: (u) => `Signed in as ${u}`,
+    loggedOutMsg: "Signed out — local/demo mode active.",
+    loginTitle: "Login to EDSOFT",
+    loginSub: "Sign in with your account or use demo login (/api/auth/login).",
+    lblLoginEmail: "Email or username",
+    lblLoginPass: "Password",
+    submitLogin: "Sign in",
+    syncBtn: "Sync API",
+    refreshBeBtn: "Refresh Backend Data",
+    beSyncedLocal: "Local storage ready",
+    beSyncedOk: "Synced with /api/state",
+    beSyncedFallback: "Local mode (no active /api server)",
     welcomePrefix: "Welcome,",
     kpiFree: "Free seats",
     kpiOccupied: "Occupied tables",
@@ -214,9 +263,12 @@ const I18N = {
     zoneTerrace: "Terrace",
     zoneAll: "All",
     expCardHeading: "Daily expenses",
-    quickAddExp: "+ Add",
+    quickAddExp: "All →",
+    quickExpTitlePh: "Item (e.g. Coffee)",
+    quickExpAmtPh: "Amount",
+    quickPlanPh: "New booking or task...",
     shiftCardHeading: "Shift plan",
-    quickShift: "Edit",
+    quickShift: "All →",
     days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     status: { free: "Free", occupied: "Occupied", reserved: "Reserved" },
     zones: { hall: "Hall", terrace: "Terrace" },
@@ -238,7 +290,7 @@ const I18N = {
     thAmt: "Amount",
     thAct: "Action",
     delBtn: "Delete",
-    repTitle: "Daily Report",
+    repTitle: "Daily Report & Backend Data",
     setTitle: "Venue Settings",
     lblVenue: "Venue name",
     lblUser: "Manager name",
@@ -302,6 +354,7 @@ function createSeed(lang) {
     zoneFilter: "hall",
     venueName: s.venueName,
     userName: s.userName,
+    loggedInUser: null,
     shiftHours: s.shiftHours,
     tables: JSON.parse(JSON.stringify(s.tables)),
     expenses: JSON.parse(JSON.stringify(s.expenses)),
@@ -311,6 +364,7 @@ function createSeed(lang) {
 
 let state = loadState();
 let editingTableId = null;
+let backendStatusMsg = I18N[state.lang].beSyncedLocal;
 
 function loadState() {
   try {
@@ -327,6 +381,54 @@ function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (_) {}
+  pushBackendState();
+}
+
+async function pushBackendState() {
+  try {
+    const res = await fetch(`${API_BASE}/api/state`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({
+        venueName: state.venueName,
+        userName: state.userName,
+        shiftHours: state.shiftHours,
+        tables: state.tables,
+        expenses: state.expenses,
+        plans: state.plans
+      })
+    });
+    if (res.ok) {
+      backendStatusMsg = I18N[state.lang].beSyncedOk;
+      renderBackendPreview();
+    }
+  } catch (_) {}
+}
+
+async function pullBackendState() {
+  const t = I18N[state.lang];
+  try {
+    const res = await fetch(`${API_BASE}/api/state`, { credentials: "include" });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && Array.isArray(data.tables)) {
+        state.tables = data.tables;
+        if (Array.isArray(data.expenses)) state.expenses = data.expenses;
+        if (Array.isArray(data.plans)) state.plans = data.plans;
+        if (data.venueName) state.venueName = data.venueName;
+        if (data.shiftHours) state.shiftHours = data.shiftHours;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+        backendStatusMsg = t.beSyncedOk;
+        renderAll();
+        return;
+      }
+    }
+  } catch (_) {}
+  backendStatusMsg = t.beSyncedFallback;
+  renderBackendPreview();
 }
 
 function fmt(n) {
@@ -356,10 +458,18 @@ function renderAll() {
   document.getElementById("navReports").textContent = t.navReports;
   document.getElementById("navSettings").textContent = t.navSettings;
   document.getElementById("sideTrialLabel").textContent = t.sideTrial;
+  document.getElementById("syncBackendBtn").textContent = t.syncBtn;
+  document.getElementById("refreshBackendBtn").textContent = t.refreshBeBtn;
+
+  document.getElementById("topLoginBtnText").textContent = state.loggedInUser
+    ? state.loggedInUser
+    : t.loginBtn;
 
   document.getElementById("venueTitleText").textContent = state.venueName;
   document.getElementById("welcomePrefix").textContent = t.welcomePrefix;
   document.getElementById("userNameDisplay").textContent = state.userName;
+  document.getElementById("userAvatarLetter").textContent =
+    (state.userName || "И").trim().charAt(0).toUpperCase() || "И";
 
   renderKpis();
   renderNav();
@@ -393,6 +503,9 @@ function renderKpis() {
 
   document.getElementById("expCardHeading").textContent = t.expCardHeading;
   document.getElementById("quickAddExpBtn").textContent = t.quickAddExp;
+  document.getElementById("quickExpTitle").placeholder = t.quickExpTitlePh;
+  document.getElementById("quickExpAmount").placeholder = t.quickExpAmtPh;
+  document.getElementById("quickExpSubmit").textContent = t.addBtn;
   document.getElementById("expCardTotal").textContent = `${fmt(expTotal)} ден.`;
 
   const heights = [45, 58, 52, 65, 78, 86, 100];
@@ -405,6 +518,8 @@ function renderKpis() {
   document.getElementById("shiftCardHeading").textContent = t.shiftCardHeading;
   document.getElementById("quickShiftBtn").textContent = t.quickShift;
   document.getElementById("shiftHoursText").textContent = state.shiftHours;
+  document.getElementById("quickPlanText").placeholder = t.quickPlanPh;
+  document.getElementById("quickPlanSubmit").textContent = t.addBtn;
 
   const firstPlan = state.plans.find((p) => !p.done) || state.plans[0];
   document.getElementById("shiftNoteText").textContent = firstPlan
@@ -538,6 +653,23 @@ function renderPlanner() {
   });
 }
 
+function renderBackendPreview() {
+  document.getElementById("backendSyncStatus").textContent = backendStatusMsg;
+  const payload = {
+    venueName: state.venueName,
+    userName: state.userName,
+    loggedInUser: state.loggedInUser,
+    shiftHours: state.shiftHours,
+    tablesCount: state.tables.length,
+    expensesTotal: state.expenses.reduce((a, b) => a + Number(b.amount || 0), 0),
+    plansCount: state.plans.length,
+    tables: state.tables,
+    expenses: state.expenses,
+    plans: state.plans
+  };
+  document.getElementById("backendPayloadPreview").textContent = JSON.stringify(payload, null, 2);
+}
+
 function renderReports() {
   const t = I18N[state.lang];
   document.getElementById("repTitle").textContent = t.repTitle;
@@ -551,6 +683,7 @@ function renderReports() {
     <div class="rep-box"><span>${t.kpiOccupied}</span><strong>${state.tables.filter((x) => x.status === "occupied").length} (${guests})</strong></div>
     <div class="rep-box"><span>${t.kpiReserved}</span><strong>${state.tables.filter((x) => x.status === "reserved").length}</strong></div>
   `;
+  renderBackendPreview();
 }
 
 function renderSettings() {
@@ -565,6 +698,21 @@ function renderSettings() {
   document.getElementById("settingVenueInput").value = state.venueName;
   document.getElementById("settingUserInput").value = state.userName;
   document.getElementById("settingShiftInput").value = state.shiftHours;
+}
+
+function openLoginModal() {
+  const t = I18N[state.lang];
+  document.getElementById("loginModalTitle").textContent = t.loginTitle;
+  document.getElementById("loginModalSub").textContent = t.loginSub;
+  document.getElementById("lblLoginEmail").textContent = t.lblLoginEmail;
+  document.getElementById("lblLoginPass").textContent = t.lblLoginPass;
+  document.getElementById("cancelLoginBtn").textContent = t.cancelBtn;
+  document.getElementById("submitLoginBtn").textContent = t.submitLogin;
+  document.getElementById("logoutBtn").textContent = t.logoutBtn;
+  document.getElementById("loginFeedback").textContent = state.loggedInUser
+    ? t.loggedInAs(state.loggedInUser)
+    : "";
+  document.getElementById("loginModal").classList.remove("hidden");
 }
 
 function openTableModal(id) {
@@ -634,6 +782,7 @@ function bindEvents() {
   document.querySelectorAll(".lf-btn").forEach((b) => {
     b.addEventListener("click", () => {
       state = createSeed(b.dataset.lang);
+      backendStatusMsg = I18N[state.lang].beSyncedLocal;
       saveState();
       renderAll();
     });
@@ -660,10 +809,49 @@ function bindEvents() {
     renderNav();
   });
 
-  document.getElementById("openAuthTrigger").addEventListener("click", () => {
-    state.activeTab = "settings";
-    renderNav();
+  document.getElementById("openLoginModalBtn").addEventListener("click", openLoginModal);
+  document.getElementById("openLoginModalChip").addEventListener("click", openLoginModal);
+
+  document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const t = I18N[state.lang];
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    if (!email || !password) return;
+
+    try {
+      await fetch(`${API_BASE}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ email, password })
+      });
+    } catch (_) {}
+
+    state.loggedInUser = email;
+    const cleanName = email.split("@")[0];
+    if (cleanName) {
+      state.userName = cleanName.charAt(0).toUpperCase() + cleanName.slice(1);
+    }
+    saveState();
+    renderAll();
+    document.getElementById("loginFeedback").textContent = t.loggedInAs(email);
   });
+
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    const t = I18N[state.lang];
+    state.loggedInUser = null;
+    saveState();
+    renderAll();
+    document.getElementById("loginFeedback").textContent = t.loggedOutMsg;
+  });
+
+  document.getElementById("syncBackendBtn").addEventListener("click", () => {
+    pushBackendState();
+    pullBackendState();
+  });
+
+  document.getElementById("refreshBackendBtn").addEventListener("click", pullBackendState);
 
   document.getElementById("bellBtn").addEventListener("click", () => {
     state.activeTab = "reservations";
@@ -722,27 +910,58 @@ function bindEvents() {
     renderAll();
   });
 
-  document.getElementById("expenseForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const title = document.getElementById("expenseTitle").value.trim();
-    const category = document.getElementById("expenseCategory").value;
-    const amount = Number(document.getElementById("expenseAmount").value);
-    if (!title || amount <= 0) return;
-    state.expenses.unshift({ id: `e_${Date.now()}`, title, category, amount: Math.round(amount) });
-    e.target.reset();
+  function addExpenseItem(title, category, amount) {
+    if (!title || !Number.isFinite(amount) || amount <= 0) return;
+    state.expenses.unshift({
+      id: `e_${Date.now()}`,
+      title: title.trim(),
+      category: category || "supplies",
+      amount: Math.round(amount)
+    });
     saveState();
     renderAll();
+  }
+
+  document.getElementById("quickExpenseForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = document.getElementById("quickExpTitle").value;
+    const amount = Number(document.getElementById("quickExpAmount").value);
+    addExpenseItem(title, "supplies", amount);
+    e.target.reset();
+  });
+
+  document.getElementById("expenseForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = document.getElementById("expenseTitle").value;
+    const category = document.getElementById("expenseCategory").value;
+    const amount = Number(document.getElementById("expenseAmount").value);
+    addExpenseItem(title, category, amount);
+    e.target.reset();
+  });
+
+  function addPlanItem(text, time) {
+    if (!text || !text.trim()) return;
+    state.plans.unshift({
+      id: `p_${Date.now()}`,
+      text: text.trim(),
+      time: time || "20:00",
+      done: false
+    });
+    saveState();
+    renderAll();
+  }
+
+  document.getElementById("quickPlanForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    addPlanItem(document.getElementById("quickPlanText").value, document.getElementById("quickPlanTime").value);
+    e.target.reset();
+    document.getElementById("quickPlanTime").value = "20:00";
   });
 
   document.getElementById("plannerForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    const text = document.getElementById("planText").value.trim();
-    const time = document.getElementById("planTime").value || "20:00";
-    if (!text) return;
-    state.plans.unshift({ id: `p_${Date.now()}`, text, time, done: false });
+    addPlanItem(document.getElementById("planText").value, document.getElementById("planTime").value);
     e.target.reset();
-    saveState();
-    renderAll();
   });
 
   document.getElementById("saveSettingsBtn").addEventListener("click", () => {
@@ -758,6 +977,7 @@ function bindEvents() {
 
   document.getElementById("resetDemoBtn").addEventListener("click", () => {
     state = createSeed(state.lang);
+    backendStatusMsg = I18N[state.lang].beSyncedLocal;
     saveState();
     renderAll();
   });
@@ -775,3 +995,4 @@ function bindEvents() {
 
 bindEvents();
 renderAll();
+pullBackendState();
