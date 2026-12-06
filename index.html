@@ -4,419 +4,353 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EDSOFT — Smart Business Management</title>
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- TOP HEADER BAR (EDSOFT LOGO + LANG FLAGS + ACTIONS) -->
-    <header class="top-header">
-      <div class="brand-lockup">
-        <svg class="brand-cloud-svg" viewBox="0 0 88 58" width="52" height="34" fill="none" aria-hidden="true">
+  <div class="ed-app">
+    <!-- LEFT DARK NAVY SIDEBAR (EXACTLY AS IN LAPTOP SCREEN) -->
+    <aside class="ed-sidebar">
+      <div class="ed-brand">
+        <svg viewBox="0 0 88 58" width="44" height="30" fill="none" aria-hidden="true">
           <path
             d="M23 48C12.5 48 4 39.8 4 29.8C4 20.9 10.6 13.5 19.3 12C22.7 5.5 29.7 1.2 37.8 1.2C49.1 1.2 58.4 10 59.1 21.1C66.1 22.3 71.5 28.3 71.5 35.5C71.5 42.4 65.9 48 59 48H23Z"
-            stroke="#24196b"
-            stroke-width="4.4"
+            stroke="#ffffff"
+            stroke-width="4.6"
             stroke-linecap="round"
             stroke-linejoin="round"
           />
           <path
             d="M29 15V24.5M34 15V24.5M39 15V24.5M29 24.5C29 27.4 31.2 29.8 34 29.8C36.8 29.8 39 27.4 39 24.5M34 29.8V42.5"
-            stroke="#24196b"
-            stroke-width="3"
+            stroke="#ffffff"
+            stroke-width="3.1"
             stroke-linecap="round"
-            stroke-linejoin="round"
           />
           <path
             d="M49 15C52.3 18.8 52.3 25.2 49 29.5V42.5"
-            stroke="#24196b"
-            stroke-width="3"
+            stroke="#ffffff"
+            stroke-width="3.1"
             stroke-linecap="round"
-            stroke-linejoin="round"
+          />
+          <path
+            d="M20 53C31 56.5 46 56.5 57 52"
+            stroke="#f5b400"
+            stroke-width="3.5"
+            stroke-linecap="round"
           />
         </svg>
-        <div class="brand-divider"></div>
-        <div class="brand-text">
-          <div class="brand-name">EDSOFT</div>
-          <div class="brand-sub" id="brandSubLabel">Smart Business Management</div>
-        </div>
+        <div class="ed-brand-name">EDSOFT</div>
       </div>
 
-      <div class="header-right">
-        <div class="lang-flag-bar" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-flag-btn active" data-lang="mk">
-            <span class="flag-ico">🇲🇰</span><span>MK</span>
-          </button>
-          <span class="bar-sep">|</span>
-          <button type="button" class="lang-flag-btn" data-lang="sq">
-            <span class="flag-ico">🇦🇱</span><span>SQ</span>
-          </button>
-          <span class="bar-sep">|</span>
-          <button type="button" class="lang-flag-btn" data-lang="en">
-            <span class="flag-ico">🇬🇧</span><span>EN</span>
-          </button>
-        </div>
+      <nav class="ed-nav" role="tablist">
+        <button type="button" class="ed-nav-item active" data-tab="home">
+          <span class="ico">🏠</span>
+          <span id="navHome">Почетна</span>
+        </button>
+        <button type="button" class="ed-nav-item" data-tab="tables">
+          <span class="ico">🪑</span>
+          <span id="navTables">Маси</span>
+        </button>
+        <button type="button" class="ed-nav-item" data-tab="reservations">
+          <span class="ico">📅</span>
+          <span id="navReservations">Резервации</span>
+        </button>
+        <button type="button" class="ed-nav-item" data-tab="expenses">
+          <span class="ico">💸</span>
+          <span id="navExpenses">Трошоци</span>
+        </button>
+        <button type="button" class="ed-nav-item" data-tab="reports">
+          <span class="ico">📊</span>
+          <span id="navReports">Извештаи</span>
+        </button>
+        <button type="button" class="ed-nav-item" data-tab="settings">
+          <span class="ico">⚙️</span>
+          <span id="navSettings">Поставки</span>
+        </button>
+      </nav>
 
-        <button type="button" class="btn btn-soft-blue btn-sm" id="openAuthBtn">Најава</button>
-        <button type="button" class="btn btn-gold btn-sm" id="openPricingBtn">7 ДЕНА БЕСПЛАТНО</button>
-        <button type="button" class="btn btn-outline-indigo btn-sm" id="resetDemoBtn">Ресетирај Демо</button>
+      <div class="ed-trial-pill" id="openPricingSide">
+        <span>🎁</span>
+        <span id="sideTrialLabel">7 ДЕНА БЕСПЛАТНО</span>
       </div>
-    </header>
+    </aside>
 
-    <!-- MAIN WORKSPACE GRID -->
-    <div class="poster-workspace">
-      <!-- LEFT SIDEBAR -->
-      <aside class="poster-sidebar">
-        <div class="sidebar-card brand-mini">
-          <div class="sidebar-brand-row">
-            <span class="sidebar-mini-logo">EDSOFT</span>
-            <span class="ver-pill">v1.0</span>
-          </div>
-          <p class="sidebar-lead" id="sidebarLeadText">Дигитален асистент за вашиот угостителски објект.</p>
+    <!-- RIGHT MAIN DASHBOARD -->
+    <div class="ed-content">
+      <!-- TOP BAR -->
+      <header class="ed-topbar">
+        <div class="venue-dropdown" id="editVenueTrigger" title="Промени име на локал">
+          <span class="venue-ico">🏪</span>
+          <span id="venueTitleText">Ресторан „Камелот“</span>
+          <span class="chev">⌄</span>
         </div>
 
-        <nav class="poster-nav" role="tablist">
-          <button type="button" class="poster-nav-btn active" data-tab="tables" id="tabTablesBtn">
-            <span class="nav-icon">🪑</span>
-            <span id="tabTablesText">Маси</span>
-          </button>
-          <button type="button" class="poster-nav-btn" data-tab="expenses" id="tabExpensesBtn">
-            <span class="nav-icon">💰</span>
-            <span id="tabExpensesText">Трошоци</span>
-          </button>
-          <button type="button" class="poster-nav-btn" data-tab="planner" id="tabPlannerBtn">
-            <span class="nav-icon">📋</span>
-            <span id="tabPlannerText">План за смена</span>
-          </button>
-        </nav>
+        <div class="topbar-right">
+          <div class="lang-flags">
+            <button type="button" class="lf-btn active" data-lang="mk">🇲🇰 MK</button>
+            <span class="sep">|</span>
+            <button type="button" class="lf-btn" data-lang="sq">🇦🇱 SQ</button>
+            <span class="sep">|</span>
+            <button type="button" class="lf-btn" data-lang="en">🇬🇧 EN</button>
+          </div>
 
-        <div class="sidebar-promo-box" id="openPricingSideCard">
-          <div class="promo-gift">🎁</div>
-          <div>
-            <div class="promo-title" id="promoTitleText">7 ДЕНА БЕСПЛАТНО</div>
-            <div class="promo-desc" id="promoDescText">990 • 1.990 • 2.990 МКД</div>
+          <button type="button" class="bell-btn" id="bellBtn" title="Известувања">
+            🔔<span class="bell-badge" id="bellCount">3</span>
+          </button>
+
+          <div class="user-chip" id="openAuthTrigger">
+            <div class="avatar-circle">И</div>
+            <div class="user-meta">
+              <small id="welcomePrefix">Добредојде,</small>
+              <strong id="userNameDisplay">Иван</strong>
+            </div>
+            <span class="chev">⌄</span>
           </div>
         </div>
+      </header>
 
-        <div class="sidebar-user-box">
-          <div class="user-status-txt" id="authStatusText">Гостин / Локален режим</div>
-          <div class="date-small-txt" id="currentDateLabel"></div>
+      <!-- 4 COLOR KPI CARDS (BLUE, PURPLE, GREEN, GOLD) -->
+      <section class="kpi-row">
+        <div class="kpi-card blue">
+          <span class="kpi-label" id="kpiFreeLabel">Слободни места</span>
+          <strong class="kpi-number" id="freeSeatsValue">12</strong>
         </div>
-      </aside>
+        <div class="kpi-card purple">
+          <span class="kpi-label" id="kpiOccupiedLabel">Зафатени маси</span>
+          <strong class="kpi-number" id="occupiedTablesValue">8</strong>
+        </div>
+        <div class="kpi-card green">
+          <span class="kpi-label" id="kpiReservedLabel">Резервирани</span>
+          <strong class="kpi-number" id="reservedTablesValue">6</strong>
+        </div>
+        <div class="kpi-card gold">
+          <span class="kpi-label" id="kpiExpensesLabel">Дневни трошоци</span>
+          <strong class="kpi-number" id="totalExpensesValue">12.450 <small>ден.</small></strong>
+        </div>
+      </section>
 
-      <!-- CENTER & RIGHT CONTENT -->
-      <main class="poster-main">
-        <!-- TOP VENUE BAR + 4 COLOR KPI CARDS -->
-        <section class="venue-kpi-panel">
-          <div class="venue-top-strip">
-            <div class="venue-selector-pill">
-              <span>🍽️</span>
-              <span id="venueNameDisplay">Ресторан „Камелот“</span>
+      <!-- VIEW 1: ПОЧЕТНА (EXACT 2-COLUMN DASHBOARD FROM POSTER) -->
+      <section class="view-section active" id="view-home">
+        <div class="dashboard-split">
+          <!-- LEFT: РАСПОРЕД НА МАСИ -->
+          <div class="white-card floor-card">
+            <div class="card-header-row">
+              <h2 id="floorHeading">Распоред на маси</h2>
+              <button type="button" class="add-mini-btn" id="openAddTableBtn">+ Маса</button>
             </div>
-            <div class="welcome-pill" id="welcomeBadge">Добредојде, Иван</div>
+
+            <div class="zone-tabs">
+              <button type="button" class="z-tab active" data-zone="hall" id="zoneHallBtn">Сала</button>
+              <button type="button" class="z-tab" data-zone="terrace" id="zoneTerraceBtn">Тераса</button>
+              <button type="button" class="z-tab" data-zone="all" id="zoneAllBtn">Сите</button>
+            </div>
+
+            <!-- 3x3 / LIVE INTERACTIVE TABLE GRID LIKE POSTER -->
+            <div class="poster-tables-grid" id="posterTablesGrid"></div>
           </div>
 
-          <div class="kpi-4-grid">
-            <div class="kpi-box kpi-blue">
-              <span class="kpi-lbl" id="metricFreeSeatsLabel">Слободни места</span>
-              <strong class="kpi-val" id="freeSeatsValue">0</strong>
-              <span class="kpi-sub" id="freeTablesSub">0 слободни маси</span>
-            </div>
-
-            <div class="kpi-box kpi-rose">
-              <span class="kpi-lbl" id="metricOccupiedLabel">Зафатени маси</span>
-              <strong class="kpi-val" id="occupiedTablesValue">0</strong>
-              <span class="kpi-sub" id="guestsCountSub">0 гости</span>
-            </div>
-
-            <div class="kpi-box kpi-green">
-              <span class="kpi-lbl" id="metricReservedLabel">Резервирани</span>
-              <strong class="kpi-val" id="reservedTablesValue">0</strong>
-              <span class="kpi-sub" id="totalCapacitySub">Капацитет: 0</span>
-            </div>
-
-            <div class="kpi-box kpi-gold">
-              <span class="kpi-lbl" id="metricExpensesLabel">Дневни трошоци</span>
-              <strong class="kpi-val" id="totalExpensesValue">0 ден.</strong>
-              <span class="kpi-sub" id="expensesCountSub">0 ставки</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 1: TABLES (3D FLOOR PLAN + CARDS) -->
-        <section class="poster-tab-panel active" id="panel-tables">
-          <div class="two-col-stage">
-            <div class="stage-box">
-              <div class="box-head">
-                <div>
-                  <h2 id="tablesHeading">Распоред на маси</h2>
-                  <p class="box-sub" id="tablesHint">Влечи маса во живо или кликни за статус.</p>
-                </div>
-
-                <div class="controls-cluster">
-                  <div class="pill-switch">
-                    <button type="button" class="pill-opt active" data-zone="all" id="zoneAllBtn">Сите</button>
-                    <button type="button" class="pill-opt" data-zone="hall" id="zoneHallBtn">Сала</button>
-                    <button type="button" class="pill-opt" data-zone="terrace" id="zoneTerraceBtn">Тераса</button>
-                  </div>
-
-                  <div class="pill-switch">
-                    <button type="button" class="view-opt active" data-view="live3d" id="view3dBtn">3D План</button>
-                    <button type="button" class="view-opt" data-view="cards" id="viewCardsBtn">Картички</button>
-                  </div>
-
-                  <button type="button" class="btn btn-indigo btn-sm" id="openAddTableBtn">+ Додај маса</button>
-                </div>
+          <!-- RIGHT: ДНЕВНИ ТРОШОЦИ + ПЛАН ЗА СМЕНА -->
+          <div class="right-stack">
+            <div class="white-card">
+              <div class="card-header-row">
+                <h2 id="expCardHeading">Дневни трошоци</h2>
+                <button type="button" class="quick-link" data-jump="expenses" id="quickAddExpBtn">+ Внеси</button>
+              </div>
+              <div class="exp-hero-row">
+                <strong class="exp-big" id="expCardTotal">12.450 ден.</strong>
+                <span class="exp-growth">↑ +12%</span>
               </div>
 
-              <!-- 3D FLOOR STAGE -->
-              <div class="poster-3d-stage" id="liveFloorStage">
-                <div class="poster-zone-area hall-area" id="hallDeck">
-                  <span class="poster-zone-chip" id="hallDeckLabel">Сала</span>
-                </div>
-                <div class="poster-zone-area terrace-area" id="terraceDeck">
-                  <span class="poster-zone-chip terrace" id="terraceDeckLabel">Тераса</span>
-                </div>
-                <div class="poster-tables-layer" id="liveTablesLayer"></div>
-              </div>
-
-              <!-- CLASSIC CARDS GRID -->
-              <div class="cards-grid-alt hidden" id="tablesGrid"></div>
-            </div>
-
-            <!-- RIGHT SIDE SUMMARY WIDGETS (MATCHING POSTER RIGHT COLUMN) -->
-            <div class="right-widgets-col">
-              <div class="widget-card">
-                <div class="widget-head">
-                  <span class="widget-title" id="widgetExpTitle">Дневни трошоци</span>
-                  <span class="trend-up">↑ +12%</span>
-                </div>
-                <div class="widget-big-num" id="widgetExpTotal">0 ден.</div>
-                <div class="mini-bars-chart" id="expenseBarsChart"></div>
-                <div class="days-row">
-                  <span>Пон</span><span>Вто</span><span>Сре</span><span>Чет</span><span>Пет</span><span>Саб</span><span>Нед</span>
-                </div>
-              </div>
-
-              <div class="widget-card">
-                <div class="widget-head">
-                  <span class="widget-title" id="widgetShiftTitle">План за смена</span>
-                  <button type="button" class="link-btn" id="jumpPlannerBtn" id="goPlannerLink">Отвори план →</button>
-                </div>
-                <div class="shift-meta-line" id="shiftWindowLabel">Смена: 14:00 – 22:00</div>
-                <ul class="mini-shift-list" id="miniShiftPreview"></ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 2: EXPENSES -->
-        <section class="poster-tab-panel" id="panel-expenses">
-          <div class="widget-card">
-            <div class="box-head">
-              <div>
-                <h2 id="expensesHeading">Дневни трошоци (МКД)</h2>
-                <p class="box-sub" id="expensesHint">Внеси набавка, сметка или дневен трошок.</p>
+              <div class="week-chart" id="weekBars"></div>
+              <div class="week-labels" id="weekLabels">
+                <span>Пон</span><span>Вто</span><span>Сре</span><span>Чет</span><span>Пет</span><span>Саб</span><span>Нед</span>
               </div>
             </div>
 
-            <form class="inline-form expenses-form" id="expenseForm">
-              <input type="text" id="expenseTitle" class="field" required placeholder="Опис на трошок" />
-              <select id="expenseCategory" class="field">
-                <option value="supplies" id="catSuppliesOpt">Набавки</option>
-                <option value="bills" id="catBillsOpt">Сметки</option>
-                <option value="staff" id="catStaffOpt">Персонал</option>
-                <option value="other" id="catOtherOpt">Останато</option>
-              </select>
-              <input type="number" id="expenseAmount" class="field" min="1" step="1" required placeholder="Износ (МКД)" />
-              <button type="submit" class="btn btn-indigo" id="addExpenseBtn">+ Додај</button>
-            </form>
-
-            <div class="cat-summary-grid" id="categorySummary"></div>
-
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th id="colDesc">Опис</th>
-                    <th id="colCat">Категорија</th>
-                    <th id="colAmount">Износ</th>
-                    <th id="colAction">Акција</th>
-                  </tr>
-                </thead>
-                <tbody id="expensesList"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 3: PLANNER -->
-        <section class="poster-tab-panel" id="panel-planner">
-          <div class="widget-card">
-            <div class="box-head">
-              <div>
-                <h2 id="plannerHeading">Дневен план и белешки за смената</h2>
-                <p class="box-sub" id="plannerHint">Задачи, нарачки и потсетници за денес.</p>
+            <div class="white-card">
+              <div class="card-header-row">
+                <div class="shift-title-wrap">
+                  <span class="shift-ico">📅</span>
+                  <h2 id="shiftCardHeading">План за смена</h2>
+                </div>
+                <button type="button" class="quick-link" data-jump="reservations" id="quickShiftBtn">Уреди</button>
               </div>
-            </div>
-
-            <form class="inline-form planner-form" id="plannerForm">
-              <input type="text" id="planText" class="field" required placeholder="Задача или белешка..." />
-              <input type="time" id="planTime" class="field" value="18:00" />
-              <button type="submit" class="btn btn-indigo" id="addPlanBtn">+ Додај</button>
-            </form>
-
-            <ul class="task-list" id="plannerList"></ul>
-          </div>
-        </section>
-
-        <!-- BOTTOM FEATURES & 7 DAYS FREE BANNER (LIKE POSTER BOTTOM) -->
-        <section class="poster-bottom-showcase">
-          <div class="bottom-pillars">
-            <div class="pillar-item">
-              <span class="pillar-ico">📅</span>
-              <span id="pillar1Text">Маси и резервации</span>
-            </div>
-            <div class="pillar-item">
-              <span class="pillar-ico">🪙</span>
-              <span id="pillar2Text">Дневни трошоци</span>
-            </div>
-            <div class="pillar-item">
-              <span class="pillar-ico">📋</span>
-              <span id="pillar3Text">План за смена</span>
+              <p class="shift-line" id="shiftHoursText">Смена: 14:00 – 22:00</p>
+              <p class="shift-note" id="shiftNoteText">Забелешка: Резервирани 2 маси</p>
             </div>
           </div>
+        </div>
+      </section>
 
-          <button type="button" class="gold-ribbon-cta" id="openPricingBannerBtn">
-            <span class="ribbon-gift">🎁</span>
-            <span class="ribbon-sep">|</span>
-            <span id="ribbonTrialText">7 ДЕНА БЕСПЛАТНО</span>
-          </button>
-
-          <div class="domain-pill-bar">
-            <span>🌐 edo-soft24.vercel.app</span>
-            <span id="backendStatusIndicator">Backend: Express API + Security Layer</span>
+      <!-- VIEW 2: МАСИ (FULL FLOOR MANAGER) -->
+      <section class="view-section" id="view-tables">
+        <div class="white-card">
+          <div class="card-header-row">
+            <div>
+              <h2 id="fullTablesTitle">Управување со сите маси</h2>
+              <p class="muted-sub" id="fullTablesSub">Кликни на било која маса за промена на статус, гости или резервација.</p>
+            </div>
+            <button type="button" class="primary-blue-btn" id="openAddTableBtn2">+ Додај нова маса</button>
           </div>
-        </section>
-      </main>
+          <div class="poster-tables-grid expanded" id="fullTablesGrid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: РЕЗЕРВАЦИИ И ПЛАН ЗА СМЕНА -->
+      <section class="view-section" id="view-reservations">
+        <div class="white-card">
+          <div class="card-header-row">
+            <div>
+              <h2 id="resTitle">Резервации и План за смена</h2>
+              <p class="muted-sub" id="resSub">Додај резервација или задача за тековната смена.</p>
+            </div>
+          </div>
+
+          <form class="inline-entry-form" id="plannerForm">
+            <input type="text" id="planText" class="ed-input" required placeholder="На пр. Резервирани 2 маси за 20:00..." />
+            <input type="time" id="planTime" class="ed-input" value="20:00" />
+            <button type="submit" class="primary-blue-btn" id="addPlanBtn">+ Додај</button>
+          </form>
+
+          <ul class="ed-task-list" id="plannerList"></ul>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ТРОШОЦИ -->
+      <section class="view-section" id="view-expenses">
+        <div class="white-card">
+          <div class="card-header-row">
+            <div>
+              <h2 id="expPageTitle">Дневни трошоци (МКД)</h2>
+              <p class="muted-sub" id="expPageSub">Евиденција на набавки, сметки и дневни исплати.</p>
+            </div>
+          </div>
+
+          <form class="inline-entry-form exp-3" id="expenseForm">
+            <input type="text" id="expenseTitle" class="ed-input" required placeholder="Опис на трошок" />
+            <select id="expenseCategory" class="ed-input">
+              <option value="supplies" id="optSupplies">Набавки</option>
+              <option value="bills" id="optBills">Сметки</option>
+              <option value="staff" id="optStaff">Персонал</option>
+              <option value="other" id="optOther">Останато</option>
+            </select>
+            <input type="number" id="expenseAmount" class="ed-input" min="1" required placeholder="Износ (ден.)" />
+            <button type="submit" class="primary-blue-btn" id="addExpSubmitBtn">+ Додај</button>
+          </form>
+
+          <div class="table-box">
+            <table class="ed-table">
+              <thead>
+                <tr>
+                  <th id="thDesc">Опис</th>
+                  <th id="thCat">Категорија</th>
+                  <th id="thAmt">Износ</th>
+                  <th id="thAct">Акција</th>
+                </tr>
+              </thead>
+              <tbody id="expensesList"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: ИЗВЕШТАИ -->
+      <section class="view-section" id="view-reports">
+        <div class="white-card">
+          <h2 id="repTitle">Дневен извештај</h2>
+          <div class="report-cards" id="reportSummary"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: ПОСТАВКИ -->
+      <section class="view-section" id="view-settings">
+        <div class="white-card">
+          <h2 id="setTitle">Поставки на локалот</h2>
+          <div class="settings-grid">
+            <div>
+              <label class="ed-lbl" id="lblVenueName">Име на локал</label>
+              <input type="text" id="settingVenueInput" class="ed-input full" />
+            </div>
+            <div>
+              <label class="ed-lbl" id="lblManagerName">Име на менаџер</label>
+              <input type="text" id="settingUserInput" class="ed-input full" />
+            </div>
+            <div>
+              <label class="ed-lbl" id="lblShiftTime">Работна смена</label>
+              <input type="text" id="settingShiftInput" class="ed-input full" />
+            </div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="primary-blue-btn" id="saveSettingsBtn">Зачувај поставки</button>
+            <button type="button" class="ghost-btn" id="resetDemoBtn">Ресетирај Демо</button>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
   <!-- MODAL: EDIT TABLE -->
-  <div class="overlay hidden" id="tableModal">
-    <div class="sheet">
-      <div class="sheet-top">
-        <h3 id="tableModalTitle">Уреди маса</h3>
-        <button type="button" class="x-btn" data-close="tableModal">&times;</button>
+  <div class="modal-bg hidden" id="tableModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="tableModalTitle">Маса</h3>
+        <button type="button" class="close-x" data-close="tableModal">&times;</button>
       </div>
-      <div class="sheet-body">
-        <p class="sheet-sub" id="tableModalInfo"></p>
+      <p class="muted-sub" id="tableModalSub"></p>
 
-        <label class="lbl" id="tableStatusLabel" for="tableStatusSelect">Статус</label>
-        <select id="tableStatusSelect" class="field full">
-          <option value="free" id="optStatusFree">Слободна</option>
-          <option value="occupied" id="optStatusOccupied">Зафатена</option>
-          <option value="reserved" id="optStatusReserved">Резервирана</option>
-        </select>
+      <label class="ed-lbl" id="lblStatus">Статус</label>
+      <select id="tableStatusSelect" class="ed-input full">
+        <option value="free" id="stFree">Слободна</option>
+        <option value="occupied" id="stOcc">Зафатена</option>
+        <option value="reserved" id="stRes">Резервирана</option>
+      </select>
 
-        <label class="lbl" id="tableGuestsLabel" for="tableGuestsInput">Број на гости</label>
-        <input type="number" id="tableGuestsInput" class="field full" min="0" max="50" />
+      <label class="ed-lbl" id="lblGuests">Број на гости</label>
+      <input type="number" id="tableGuestsInput" class="ed-input full" min="0" max="20" />
 
-        <label class="lbl" id="tableNoteLabel" for="tableNoteInput">Резервација / Белешка</label>
-        <input type="text" id="tableNoteInput" class="field full" placeholder="На пр. 20:30 — Резервација" />
-      </div>
-      <div class="sheet-foot between">
-        <button type="button" class="btn-del" id="deleteTableModalBtn">Избриши маса</button>
-        <div class="foot-actions">
-          <button type="button" class="btn btn-ghost" data-close="tableModal" id="cancelTableBtn">Откажи</button>
-          <button type="button" class="btn btn-indigo" id="saveTableBtn">Зачувај</button>
+      <label class="ed-lbl" id="lblNote">Резервација / Белешка</label>
+      <input type="text" id="tableNoteInput" class="ed-input full" placeholder="20:00 — Резервација" />
+
+      <div class="modal-foot between">
+        <button type="button" class="del-btn" id="deleteTableBtn">Избриши</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="ghost-btn" data-close="tableModal" id="cancelTableBtn">Откажи</button>
+          <button type="button" class="primary-blue-btn" id="saveTableBtn">Зачувај</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- MODAL: ADD TABLE -->
-  <div class="overlay hidden" id="addTableModal">
-    <div class="sheet">
-      <div class="sheet-top">
+  <div class="modal-bg hidden" id="addTableModal">
+    <div class="modal-box">
+      <div class="modal-head">
         <h3 id="addTableTitle">Додај маса</h3>
-        <button type="button" class="x-btn" data-close="addTableModal">&times;</button>
+        <button type="button" class="close-x" data-close="addTableModal">&times;</button>
       </div>
-      <form id="addTableForm" class="sheet-body">
-        <label class="lbl" id="newTableNameLabel" for="newTableName">Име / број на маса</label>
-        <input type="text" id="newTableName" class="field full" required placeholder="На пр. Маса 9" />
+      <form id="addTableForm">
+        <label class="ed-lbl" id="lblNewNum">Број / Име на маса</label>
+        <input type="text" id="newTableName" class="ed-input full" required placeholder="10" />
 
-        <label class="lbl" id="newTableZoneLabel" for="newTableZone">Зона</label>
-        <select id="newTableZone" class="field full">
-          <option value="hall" id="newZoneHall">Сала</option>
-          <option value="terrace" id="newZoneTerrace">Тераса</option>
+        <label class="ed-lbl" id="lblNewZone">Зона</label>
+        <select id="newTableZone" class="ed-input full">
+          <option value="hall" id="optHall">Сала</option>
+          <option value="terrace" id="optTerrace">Тераса</option>
         </select>
 
-        <label class="lbl" id="newTableSeatsLabel" for="newTableSeats">Столчиња</label>
-        <input type="number" id="newTableSeats" class="field full" min="2" max="12" value="4" required />
+        <label class="ed-lbl" id="lblNewSeats">Столчиња</label>
+        <input type="number" id="newTableSeats" class="ed-input full" min="2" max="12" value="4" />
 
-        <div class="sheet-foot pad-none">
-          <button type="button" class="btn btn-ghost" data-close="addTableModal" id="cancelAddTableBtn">Откажи</button>
-          <button type="submit" class="btn btn-indigo" id="confirmAddBtn">Додај</button>
+        <div class="modal-foot">
+          <button type="button" class="ghost-btn" data-close="addTableModal" id="cancelAddBtn">Откажи</button>
+          <button type="submit" class="primary-blue-btn" id="confirmAddBtn">Додај</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: PRICING -->
-  <div class="overlay hidden" id="pricingModal">
-    <div class="sheet sheet-lg">
-      <div class="sheet-top">
+  <!-- MODAL: PRICING (7 DAYS FREE) -->
+  <div class="modal-bg hidden" id="pricingModal">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
         <div>
-          <h3 id="pricingTitle">Пакети и Цени — EDSOFT</h3>
-          <p class="sheet-sub" id="pricingSubtitle">7 дена бесплатен пробен период пред секој пакет.</p>
-        </div>
-        <button type="button" class="x-btn" data-close="pricingModal">&times;</button>
-      </div>
-
-      <div class="cycle-switch">
-        <button type="button" class="cycle-btn active" id="billingMonthlyBtn">Месечно</button>
-        <button type="button" class="cycle-btn" id="billingYearlyBtn">Годишно (2 месеци гратис)</button>
-      </div>
-
-      <div class="tiers-grid" id="pricingGrid"></div>
-
-      <form class="trial-box hidden" id="activationForm">
-        <h4 id="activationHeading">Активирај 7-дневен бесплатен тест</h4>
-        <p class="sheet-sub" id="activationSelectedPlanText"></p>
-        <div class="trial-inputs">
-          <input type="text" id="venueNameInput" class="field" required placeholder="Име на локалот" />
-          <input type="text" id="venuePhoneInput" class="field" required placeholder="Телефон" />
-          <button type="submit" class="btn btn-gold" id="submitActivationBtn">Активирај</button>
-        </div>
-        <p class="feedback" id="activationFeedback"></p>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: AUTH -->
-  <div class="overlay hidden" id="authModal">
-    <div class="sheet">
-      <div class="sheet-top">
-        <h3 id="authModalTitle">Сигурносна најава</h3>
-        <button type="button" class="x-btn" data-close="authModal">&times;</button>
-      </div>
-      <form id="authForm" class="sheet-body">
-        <p class="sheet-sub" id="authHintText">Поврзување со безбеден backend сервер.</p>
-        <label class="lbl" id="authEmailLabel" for="authEmail">Корисник / е-пошта</label>
-        <input type="text" id="authEmail" class="field full" value="demo@edsoft.mk" required />
-
-        <label class="lbl" id="authPassLabel" for="authPassword">Лозинка</label>
-        <input type="password" id="authPassword" class="field full" value="EdsoftDemo2026!" required />
-
-        <p class="feedback" id="authFeedback"></p>
-        <div class="sheet-foot pad-none">
-          <button type="button" class="btn btn-ghost" data-close="authModal" id="cancelAuthBtn">Затвори</button>
-          <button type="submit" class="btn btn-indigo" id="submitAuthBtn">Најави се</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <script src="app.js?v=7"></script>
-</body>
-</html>
+          <h3 id="pricingTitle">EDSOFT
