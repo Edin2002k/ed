@@ -3,20 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#102b62" />
-  <meta name="description" content="EDSOFT — едноставен систем за управување со маси, резервации, дневни трошоци и задачи во угостителски објекти." />
-  <title>EDSOFT — Оперативен систем за угостителство</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>edsoft — Оперативен систем за угостителство</title>
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <div class="workspace">
     <!-- LEFT SIDEBAR RAIL -->
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <div class="brand-lockup">
-          <div class="logo-mark" aria-label="edsoft">edsoft<span class="brand-period">.</span></div>
-          <span class="brand-caption">RESTAURANT MANAGEMENT</span>
-        </div>
+        <div class="logo-mark" aria-label="edsoft">edsoft</div>
         <span class="version-chip">v1.0</span>
       </div>
 
@@ -25,7 +20,7 @@
         <span id="trialBadge">7 дена бесплатен тест</span>
       </div>
 
-      <nav class="nav-stack" role="tablist" aria-label="Главна навигација">
+      <nav class="nav-stack" role="tablist">
         <button type="button" class="nav-item active" data-tab="tables" id="tabTablesBtn">
           <span id="tabTablesText">Маси и Слободни Места</span>
         </button>
@@ -48,7 +43,6 @@
     <div class="main-col">
       <header class="command-header">
         <div>
-          <p class="page-eyebrow">EDSOFT WORKSPACE</p>
           <h1 class="page-title" id="mainHeading">Дневен преглед на локалот</h1>
           <p class="page-date" id="currentDateLabel"></p>
         </div>
@@ -64,7 +58,7 @@
       </header>
 
       <!-- KPI STRIP -->
-      <section class="kpi-strip" aria-label="Дневни показатели">
+      <section class="kpi-strip">
         <div class="kpi-tile">
           <span class="kpi-title" id="metricFreeSeatsLabel">Слободни места</span>
           <strong class="kpi-num emerald" id="freeSeatsValue">0</strong>
@@ -94,7 +88,7 @@
           <div class="stage-head">
             <div>
               <h2 id="tablesHeading">Распоред на маси во живо</h2>
-              <p class="stage-desc" id="tablesHint">Одбери зона или кликни на маса за брза промена.</p>
+              <p class="stage-desc" id="tablesHint">Одбери зона, влечи маса за позиција или кликни за промена.</p>
             </div>
             <div class="stage-controls">
               <div class="zone-segmented">
@@ -102,11 +96,35 @@
                 <button type="button" class="zone-btn" data-zone="hall" id="zoneHallBtn">Сала</button>
                 <button type="button" class="zone-btn" data-zone="terrace" id="zoneTerraceBtn">Тераса</button>
               </div>
+              <div class="zone-segmented">
+                <button type="button" class="view-btn active" data-view="live3d" id="view3dBtn">3D Во живо</button>
+                <button type="button" class="view-btn" data-view="cards" id="viewCardsBtn">Картички</button>
+              </div>
               <button type="button" class="btn btn-amber" id="openAddTableBtn">+ Додај маса</button>
             </div>
           </div>
 
-          <div class="floor-grid" id="tablesGrid" aria-live="polite"></div>
+          <!-- 3D LIVE FLOOR VIEW -->
+          <div class="live-floor-wrap" id="liveFloorWrap">
+            <div class="floor-legend">
+              <span class="legend-item"><i class="dot free"></i> <span id="legFree">Слободна</span></span>
+              <span class="legend-item"><i class="dot occupied"></i> <span id="legOcc">Зафатена</span></span>
+              <span class="legend-item"><i class="dot reserved"></i> <span id="legRes">Резервирана</span></span>
+            </div>
+
+            <div class="live-floor-stage" id="liveFloorStage">
+              <div class="zone-deck hall-deck" id="hallDeck">
+                <span class="deck-badge" id="hallDeckLabel">Сала</span>
+              </div>
+              <div class="zone-deck terrace-deck" id="terraceDeck">
+                <span class="deck-badge terrace" id="terraceDeckLabel">Тераса</span>
+              </div>
+              <div class="live-tables-layer" id="liveTablesLayer"></div>
+            </div>
+          </div>
+
+          <!-- CLASSIC CARDS VIEW -->
+          <div class="floor-grid hidden" id="tablesGrid"></div>
         </section>
 
         <!-- TAB 2: EXPENSES -->
@@ -162,13 +180,13 @@
             <button type="submit" class="btn btn-amber" id="addPlanBtn">+ Додај</button>
           </form>
 
-          <ul class="task-stack" id="plannerList" aria-live="polite"></ul>
+          <ul class="task-stack" id="plannerList"></ul>
         </section>
       </main>
 
       <footer class="bottom-strip">
         <span><strong>edsoft</strong> • 7 дена бесплатно • Основен 990 МКД • Професионален 1.990 МКД • Premium 2.990 МКД</span>
-        <span id="backendStatusIndicator">Netlify Static Ready</span>
+        <span id="backendStatusIndicator">Backend: Express API + Security Layer</span>
       </footer>
     </div>
   </div>
@@ -196,9 +214,12 @@
         <label class="lbl" id="tableNoteLabel" for="tableNoteInput">Резервација / Белешка</label>
         <input type="text" id="tableNoteInput" class="field full" placeholder="На пр. 20:30 — Резервација" />
       </div>
-      <div class="sheet-foot">
-        <button type="button" class="btn btn-ghost" data-close="tableModal" id="cancelTableBtn">Откажи</button>
-        <button type="button" class="btn btn-amber" id="saveTableBtn">Зачувај</button>
+      <div class="sheet-foot" style="justify-content: space-between;">
+        <button type="button" class="btn-del" id="deleteTableModalBtn">Избриши маса</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-ghost" data-close="tableModal" id="cancelTableBtn">Откажи</button>
+          <button type="button" class="btn btn-amber" id="saveTableBtn">Зачувај</button>
+        </div>
       </div>
     </div>
   </div>
@@ -221,7 +242,7 @@
         </select>
 
         <label class="lbl" id="newTableSeatsLabel" for="newTableSeats">Столчиња</label>
-        <input type="number" id="newTableSeats" class="field full" min="1" max="30" value="4" required />
+        <input type="number" id="newTableSeats" class="field full" min="2" max="12" value="4" required />
 
         <div class="sheet-foot pad-none">
           <button type="button" class="btn btn-ghost" data-close="addTableModal" id="cancelAddTableBtn">Откажи</button>
@@ -270,7 +291,7 @@
         <button type="button" class="x-btn" data-close="authModal">&times;</button>
       </div>
       <form id="authForm" class="sheet-body">
-        <p class="sheet-sub" id="authHintText">Локална и сесиска активација за edsoft.</p>
+        <p class="sheet-sub" id="authHintText">Поврзување со безбеден backend сервер.</p>
         <label class="lbl" id="authEmailLabel" for="authEmail">Корисник / е-пошта</label>
         <input type="text" id="authEmail" class="field full" value="demo@edsoft.mk" required />
 
@@ -286,6 +307,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
